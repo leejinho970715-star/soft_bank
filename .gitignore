@@ -1,0 +1,15 @@
+node_modules/
+public/
+tmp/upscale/
+tmp/pdfs/
+output/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+reference/live-audit/
+reference/live-forms/
+reference/detail-sample.html

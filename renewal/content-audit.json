@@ -1,0 +1,1185 @@
+[
+  {
+    "path": "/product/amaranth10/brand.asp",
+    "preview": "product/amaranth10/brand.html",
+    "title": "Amaranth 10",
+    "group": "제품/서비스",
+    "textHash": "6815d3b6349ae8c517373002657b2805d5242f3541c6d151a227a64af10d9822",
+    "textIdentical": true,
+    "images": 12,
+    "forms": []
+  },
+  {
+    "path": "/product/wehago/smart_A10.asp",
+    "preview": "product/wehago/smart_A10.html",
+    "title": "WEHAGO",
+    "group": "제품/서비스",
+    "textHash": "6c724e71a6386a39b92d7b58c598d70e3fdd8c662007a5c85ea9ffa022b7514b",
+    "textIdentical": true,
+    "images": 24,
+    "forms": []
+  },
+  {
+    "path": "/product/omniesol.asp",
+    "preview": "product/omniesol.html",
+    "title": "OmniEsol",
+    "group": "제품/서비스",
+    "textHash": "20b712a0edf8e5ace4959ff282b307ed99f75932ad5836af84fb6c6b3a9e8b73",
+    "textIdentical": true,
+    "images": 16,
+    "forms": []
+  },
+  {
+    "path": "/product/oneai.asp",
+    "preview": "product/oneai.html",
+    "title": "ONE AI",
+    "group": "제품/서비스",
+    "textHash": "5c8098b623304fcfad5f22883a169998f01e72e51541d8aadc33a9ec587bb3d9",
+    "textIdentical": true,
+    "images": 6,
+    "forms": []
+  },
+  {
+    "path": "/product/nonprofit/intro.asp",
+    "preview": "product/nonprofit/intro.html",
+    "title": "Amaranth 10(비영리)",
+    "group": "제품/서비스",
+    "textHash": "53c64cb92d18a6be91065d9d3a0c9cc8d3811b0f0de2c0779a64044cad63789a",
+    "textIdentical": true,
+    "images": 34,
+    "forms": []
+  },
+  {
+    "path": "/product/pms.asp",
+    "preview": "product/pms.html",
+    "title": "Amaranth 10",
+    "group": "제품/서비스",
+    "textHash": "66f16870535872b5fe2e47d4b40ef6f01ac6950d956ab7ed0e44db12d5ab246d",
+    "textIdentical": true,
+    "images": 17,
+    "forms": []
+  },
+  {
+    "path": "/government/notice.asp",
+    "preview": "government/notice.html",
+    "title": "정부지원사업",
+    "group": "공지사항",
+    "textHash": "4a7eb6ea8054a1f1f698c7f1f2c128bd97c8557146b9ac0571f13c909006b0f2",
+    "textIdentical": true,
+    "images": 9,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/government/promotion.asp",
+    "preview": "government/promotion.html",
+    "title": "더존프로모션",
+    "group": "공지사항",
+    "textHash": "d569f45c3fbd457e41b0587f4ce8ed41bbe02ed232d5f5b5f66cb5ab7a0b4e09",
+    "textIdentical": true,
+    "images": 4,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/purchase/inquiry.asp",
+    "preview": "purchase/inquiry.html",
+    "title": "제품/서비스 구매상담",
+    "group": "구입문의",
+    "textHash": "583d004af061eb5c4f58a96e8f91691db52afbce33e54e53a3ae796293a24182",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "inqFrm1",
+        "action": "/board/ok_bbswrite.asp",
+        "method": "post",
+        "fields": [
+          "editorYN",
+          "bbscode",
+          "boardsort",
+          "company",
+          "note1",
+          "tel",
+          "note2",
+          "writer",
+          "note3",
+          "phone",
+          "phone",
+          "phone",
+          "email",
+          "email",
+          "note4",
+          "note4",
+          "note4",
+          "note4",
+          "note5",
+          "note5",
+          "note6",
+          "note7",
+          "content",
+          "files",
+          "privacy_check"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/purchase/seminar.asp",
+    "preview": "purchase/seminar.html",
+    "title": "세미나 안내/소개 영상",
+    "group": "구입문의",
+    "textHash": "5081701e58cc14c0cf3dd0334cd34c94f1ba59602c914eb791c1933a4fd60441",
+    "textIdentical": true,
+    "images": 8,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "search",
+          "searchStr",
+          "pageSize",
+          "seritemidx"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/purchase/service.asp",
+    "preview": "purchase/service.html",
+    "title": "제품/서비스 제안서",
+    "group": "구입문의",
+    "textHash": "14e3db0b2e638f9decdf363365c68ee10d25699fac8b3a98bea7b9eb1b1c2852",
+    "textIdentical": true,
+    "images": 2,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "search",
+          "searchStr",
+          "pageSize",
+          "seritemidx"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/purchase/bsnss_inquiry.asp",
+    "preview": "purchase/bsnss_inquiry.html",
+    "title": "비즈니스 제휴문의",
+    "group": "구입문의",
+    "textHash": "fc6f5fa74603f5fe9b4f80a1de73adb1983dd8cd48d8f8c7aca56f8ec3dfe2e3",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "inqFrm1",
+        "action": "/board/ok_bbswrite.asp",
+        "method": "post",
+        "fields": [
+          "editorYN",
+          "bbscode",
+          "boardsort",
+          "company",
+          "note1",
+          "writer",
+          "phone",
+          "phone",
+          "phone",
+          "email",
+          "email",
+          "note2",
+          "note3",
+          "note4",
+          "note5",
+          "privacy_check"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/amaranth10/inquiry.asp",
+    "preview": "amaranth10/inquiry.html",
+    "title": "Amaranth10",
+    "group": "고객센터",
+    "textHash": "24c792aac118c55a0e5cc0d765934c9b911ab9e620978155e36293ecf337bfd8",
+    "textIdentical": true,
+    "images": 10,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/icube/inquiry.asp",
+    "preview": "icube/inquiry.html",
+    "title": "iCUBE / iCUBE G20",
+    "group": "고객센터",
+    "textHash": "6e44f64842f2b78d108991559ec4fd9ca31cb9af40d8fc52820bd7fd70bc58f6",
+    "textIdentical": true,
+    "images": 10,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/bizbox/inquiry.asp",
+    "preview": "bizbox/inquiry.html",
+    "title": "Bizbox Alpha",
+    "group": "고객센터",
+    "textHash": "75bdc16e9d8e98f4c472225e2943781cb60be09069d117c2e8c7e2416ef52afe",
+    "textIdentical": true,
+    "images": 10,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/pms/inquiry.asp",
+    "preview": "pms/inquiry.html",
+    "title": "사용문의",
+    "group": "고객센터",
+    "textHash": "01a4d8c88dbcb98d08314a40c34b178adc4f2d64d0ec19c19f203b12bca5478b",
+    "textIdentical": true,
+    "images": 1,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/omniesol/inquiry.asp",
+    "preview": "omniesol/inquiry.html",
+    "title": "OmniEsol",
+    "group": "고객센터",
+    "textHash": "697ad2774aef96efc3a604107e8eeca1f21bdaeb80f34987048f9e41320750a9",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/customer/customer_etc.asp",
+    "preview": "customer/customer_etc.html",
+    "title": "그룹웨어 일정 > 자원관리 > 자원캘린더에서 자원예약 관련 문의",
+    "group": "고객센터",
+    "textHash": "13481a3a992d1f8e75bc294d0d010e29eed2b021aebe22affc04090a055b5c10",
+    "textIdentical": true,
+    "images": 10,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/company/about.asp",
+    "preview": "company/about.html",
+    "title": "기업소개",
+    "group": "기업소개",
+    "textHash": "20808273202da990a7c022c530b14d59c875e7ba3c1de92720278560991e6079",
+    "textIdentical": true,
+    "images": 3,
+    "forms": []
+  },
+  {
+    "path": "/company/location.asp",
+    "preview": "company/location.html",
+    "title": "오시는 길",
+    "group": "기업소개",
+    "textHash": "0757f8ea1f818d7544bd469060a9c6bc17b11053cac2c962b57917118e206639",
+    "textIdentical": true,
+    "images": 4,
+    "forms": []
+  },
+  {
+    "path": "/company/headquarters.asp",
+    "preview": "company/headquarters.html",
+    "title": "본사 협력사 소개",
+    "group": "기업소개",
+    "textHash": "91e5fea23903cd509748e7862e3ad72bf8642e405b06f1be60bc0326bd9e8969",
+    "textIdentical": true,
+    "images": 7,
+    "forms": []
+  },
+  {
+    "path": "/community/conmment.asp",
+    "preview": "community/conmment.html",
+    "title": "자유게시판",
+    "group": "커뮤니티",
+    "textHash": "a17883985400985fbfd7a3d4ea13410624777b166794f52b95fb59834a3325de",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/community/recruit.asp",
+    "preview": "community/recruit.html",
+    "title": "구인/구직",
+    "group": "커뮤니티",
+    "textHash": "d3421d2646e30c1620fd93ca57624266a9666299320cecab3af49fbaf44ccec3",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/member/login.asp",
+    "preview": "member/login.html",
+    "title": "로그인",
+    "group": "Member",
+    "textHash": "748829a688aeb23b46b9be86dd9f77696484a5ad0be877df717e05a7f92cdf4c",
+    "textIdentical": true,
+    "images": 1,
+    "forms": [
+      {
+        "name": "loginfrm",
+        "action": "login_ok.asp",
+        "method": "post",
+        "fields": [
+          "returnURL",
+          "guestCHK",
+          "userid",
+          "passwd"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/member/find.asp",
+    "preview": "member/find.html",
+    "title": "아이디/비번찾기",
+    "group": "Member",
+    "textHash": "0068beb8c99722b827f58e002d61f2a0e1ead584fa11e51d53eb0fb1c87c84e0",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "idForm",
+        "action": "/_proc/findID_OK.asp",
+        "method": "Post",
+        "fields": [
+          "mode",
+          "username",
+          "email"
+        ]
+      },
+      {
+        "name": "pwdForm",
+        "action": "/_proc/findPwd_OK.asp",
+        "method": "Post",
+        "fields": [
+          "userid",
+          "username",
+          "email"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/member/yak.asp",
+    "preview": "member/yak.html",
+    "title": "회원가입",
+    "group": "Member",
+    "textHash": "c680ec19b47bbb975ace20923fc7a439fff73a697dbc0cd1c7d6d2d51ec685d6",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "joinFrm",
+        "method": "post",
+        "fields": []
+      }
+    ]
+  },
+  {
+    "path": "/purchase/amavideo.asp",
+    "preview": "purchase/amavideo.html",
+    "title": "Amaranth10 소개영상",
+    "group": "구입문의",
+    "textHash": "c35aca8e2030612eb4e81e35ebe8b96ad7a977649c70972c7b8382517a2959ed",
+    "textIdentical": true,
+    "images": 8,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "search",
+          "searchStr",
+          "pageSize",
+          "seritemidx"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/customer/notice.asp",
+    "preview": "customer/notice.html",
+    "title": "공지사항",
+    "group": "고객센터",
+    "textHash": "dab623062d19988811825cde1601a2029504c43abd95ae4e8fb28948c1d68b34",
+    "textIdentical": true,
+    "images": 2,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/customer/faq.asp",
+    "preview": "customer/faq.html",
+    "title": "자주 묻는 질문(FAQ)",
+    "group": "고객센터",
+    "textHash": "3870201737424862af9a90e5e1a6854697105acca84d79c9986ff26853cecb5b",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "searchStr"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/product/amaranth10/overview.asp",
+    "preview": "product/amaranth10/overview.html",
+    "title": "Amaranth 10",
+    "group": "제품/서비스",
+    "textHash": "60fca2f9be46278f97b7d2db38f4a59eb69d898ca7055b48343803f3d8d1a9b1",
+    "textIdentical": true,
+    "images": 9,
+    "forms": []
+  },
+  {
+    "path": "/product/amaranth10/hr.asp",
+    "preview": "product/amaranth10/hr.html",
+    "title": "Amaranth 10",
+    "group": "제품/서비스",
+    "textHash": "d344052cb08a7bfe57af0fa1b5726e7c9f00a1e3a2d2647d365079edd3231b87",
+    "textIdentical": true,
+    "images": 5,
+    "forms": []
+  },
+  {
+    "path": "/product/amaranth10/lm.asp",
+    "preview": "product/amaranth10/lm.html",
+    "title": "Amaranth 10",
+    "group": "제품/서비스",
+    "textHash": "1f853ef0187e90081d2783bb7e014d939aed777d3fe4cb08024e30d0dae41205",
+    "textIdentical": true,
+    "images": 9,
+    "forms": []
+  },
+  {
+    "path": "/product/wehago/cooperation.asp",
+    "preview": "product/wehago/cooperation.html",
+    "title": "WEHAGO",
+    "group": "제품/서비스",
+    "textHash": "72acae54af787f629f2b731d61d8ef6fc72382f9de6c4676d5efd55a4f997f2b",
+    "textIdentical": true,
+    "images": 34,
+    "forms": []
+  },
+  {
+    "path": "/product/wehago/extraservice.asp",
+    "preview": "product/wehago/extraservice.html",
+    "title": "WEHAGO",
+    "group": "제품/서비스",
+    "textHash": "de01680fad4346b688c78a9a771558a3b00772d60b0cfd4002e43b7e13371b9e",
+    "textIdentical": true,
+    "images": 14,
+    "forms": []
+  },
+  {
+    "path": "/product/wehago/linkedservice.asp",
+    "preview": "product/wehago/linkedservice.html",
+    "title": "WEHAGO",
+    "group": "제품/서비스",
+    "textHash": "090921c8bc40a76332a04a14cec3e61d3f82860927a278c97153f13af807c4f3",
+    "textIdentical": true,
+    "images": 15,
+    "forms": []
+  },
+  {
+    "path": "/amaranth10/notice.asp",
+    "preview": "amaranth10/notice.html",
+    "title": "Amaranth10",
+    "group": "고객센터",
+    "textHash": "3b0c0c740e101d94195ae38746ce7958b64384cca773e04b745635364d04afbc",
+    "textIdentical": true,
+    "images": 12,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "sercate1",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "search",
+          "searchStr",
+          "pageSize",
+          "seritemidx"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/amaranth10/pds.asp",
+    "preview": "amaranth10/pds.html",
+    "title": "Amaranth10",
+    "group": "고객센터",
+    "textHash": "cbcc923f61fda5424eddc40b9aa5db5a6ab3c89e9a9cfe716ca875c9c03a6a6a",
+    "textIdentical": true,
+    "images": 10,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/icube/notice.asp",
+    "preview": "icube/notice.html",
+    "title": "iCUBE / iCUBE G20",
+    "group": "고객센터",
+    "textHash": "36b5a91e3f5da85c111f9acb5d8ba1d87fe892cfeffa32bc596bfa5710dc97de",
+    "textIdentical": true,
+    "images": 12,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "sercate1",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "search",
+          "searchStr",
+          "pageSize",
+          "seritemidx"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/icube/pds.asp",
+    "preview": "icube/pds.html",
+    "title": "iCUBE / iCUBE G20",
+    "group": "고객센터",
+    "textHash": "b11641dba238ceb2fab5e59bb7e3ec48765923b4a0e7cdbd20c918dd0220f39e",
+    "textIdentical": true,
+    "images": 2,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/bizbox/update.asp",
+    "preview": "bizbox/update.html",
+    "title": "Bizbox Alpha",
+    "group": "고객센터",
+    "textHash": "b254e3b4d733f4fad9a2c48964ccb6b5c4875ea45b81d87b7f5cbff10bde1bea",
+    "textIdentical": true,
+    "images": 10,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/bizbox/notice.asp",
+    "preview": "bizbox/notice.html",
+    "title": "Bizbox Alpha",
+    "group": "고객센터",
+    "textHash": "237ca83c2a342ee6abbdbe8fc7441ffbddc412365ad6672a4b2c789bc66b2eff",
+    "textIdentical": true,
+    "images": 12,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "sercate1",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "search",
+          "searchStr",
+          "pageSize",
+          "seritemidx"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/bizbox/pds.asp",
+    "preview": "bizbox/pds.html",
+    "title": "Bizbox Alpha",
+    "group": "고객센터",
+    "textHash": "8b8c789203c232dfca8386e6f3f4b6444785b3da461fcbed155b17ab9b3c35bf",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/pms/pds.asp",
+    "preview": "pms/pds.html",
+    "title": "자료실",
+    "group": "고객센터",
+    "textHash": "1f71d7a801e9b66bdd199a349a1318b87cc5f5146fe87a7e148207862f9de4c7",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/omniesol/pds.asp",
+    "preview": "omniesol/pds.html",
+    "title": "OmniEsol",
+    "group": "고객센터",
+    "textHash": "259eb4d345cea4674085a70e5992942995e6eca3b3e27ea0150a8b580134c698",
+    "textIdentical": true,
+    "images": 1,
+    "forms": [
+      {
+        "name": "searchfrm",
+        "method": "get",
+        "fields": [
+          "serboardsort",
+          "search",
+          "searchStr",
+          ""
+        ]
+      },
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/community/hit.asp",
+    "preview": "community/hit.html",
+    "title": "자유게시판",
+    "group": "커뮤니티",
+    "textHash": "7429f240d93bf9a78bee7f03a8ae2f58f026f60fd37caba36667251165734541",
+    "textIdentical": true,
+    "images": 0,
+    "forms": [
+      {
+        "name": "boardActfrm",
+        "action": "",
+        "method": "get",
+        "fields": [
+          "mode",
+          "sort",
+          "idx",
+          "Page",
+          "BBSCode",
+          "serboardsort",
+          "searchStr",
+          "pageSize"
+        ]
+      }
+    ]
+  }
+]

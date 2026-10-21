@@ -1,0 +1,569 @@
+/* Product presentation based on the supplied September Figma boards. */
+.sb-figma-product{--product-blue:#4b91e9;--product-ink:#34373d;color:var(--product-ink)}
+.sb-figma-product .sb-hero>div{min-height:540px!important;max-width:1500px;padding:80px 50px!important;justify-content:center!important}
+.sb-figma-product .sb-hero h1{font-size:clamp(38px,4vw,64px);letter-spacing:-.045em;margin:0 0 16px!important;line-height:1.15}
+.sb-figma-product .sb-hero>div>p{font-size:18px;letter-spacing:0;color:#596473;margin:0 0 10px}
+.sb-figma-product .sb-hero>div>.sb-hero-description{max-width:55%;font-size:16px;line-height:1.8}
+.sb-figma-product .sb-hero .sb-hero-asset{top:50%!important;translate:0 -50%;right:2%;height:440px!important;width:40%!important;animation:none}
+.sb-figma-product .sb-content{max-width:1500px;padding:130px 50px 100px}
+.sb-figma-product .sb-product-heading{text-align:center;margin:0 auto 60px}
+.sb-figma-product .sb-product-heading span{font-size:14px;color:var(--product-blue);font-weight:600}
+.sb-figma-product .sb-product-heading h2{font-size:34px;margin:10px 0;line-height:1.2;letter-spacing:-.035em}
+.sb-figma-product .sb-content .sb-product-tabs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:0 auto 64px;padding:0!important;background:transparent;border:0;border-radius:0}
+.sb-figma-product .sb-content .sb-product-tabs li{margin:0;padding:0;list-style:none}
+.sb-figma-product .sb-content .sb-product-tabs a{display:flex;align-items:center;justify-content:center;min-width:160px;min-height:46px;padding:10px 24px;background:#444!important;color:white;border:0;border-radius:99px;font-size:14px;line-height:1.4}
+.sb-figma-product .sb-content .sb-product-tabs a:is(.active,[aria-current=page]){background:var(--product-blue)!important}
+.sb-figma-product .sb-content .sb-feature,.sb-figma-product .sb-content .sb-design-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:100px;min-height:540px;padding:74px 0!important;margin:0;border:0;border-radius:0;background:transparent}
+.sb-figma-product .sb-content [data-layout=visual-left]{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.sb-figma-product .sb-content [data-layout=visual-left]>.cont_txt,.sb-figma-product .sb-content [data-layout=visual-left]>.txt{order:2}
+.sb-figma-product .sb-content [data-layout=visual-left]>.img{order:1}
+.sb-figma-product .sb-content [data-layout=visual-right]>.cont_txt,.sb-figma-product .sb-content [data-layout=visual-right]>.txt{order:1}
+.sb-figma-product .sb-content [data-layout=visual-right]>.img{order:2}
+.sb-figma-product .sb-content .contWrap .img,.sb-figma-product .sb-content .sb-generated-panel{padding:0;border:0;background:transparent;border-radius:0}
+.sb-figma-product .sb-content img.sb-design-mockup{display:block;width:100%!important;height:auto!important;max-height:560px!important;object-fit:contain;margin:auto;filter:none;border:0;border-radius:0;background:transparent}
+.sb-figma-product .sb-content .cont_txt{text-align:left!important}
+.sb-figma-product .sb-content .cont_txt>b,.sb-figma-product .sec-label{display:block;color:var(--product-blue);font-size:15px;font-weight:600;margin-bottom:12px}
+.sb-figma-product .sb-content .cont_txt h5,.sb-figma-product .sb-content .txt>strong,.sb-figma-product .sec-text h3{font-size:clamp(25px,2.2vw,36px);line-height:1.35;letter-spacing:-.045em;color:var(--product-ink);margin:0 0 22px;font-weight:700}
+.sb-figma-product .sb-content .cont_txt p,.sb-figma-product .sb-content .txt p,.sb-figma-product .sec-text{font-size:15px;line-height:1.85;color:#797e85}
+.sb-figma-product .sb-content .sb-product-cta{min-height:44px!important;padding:12px 28px!important;line-height:1.3;font-size:14px;background:var(--product-blue)!important;color:#fff;margin:24px 0 0;border-radius:99px}
+.sb-figma-product .sb-content .sb-product-cta:after{content:'›';font-size:18px;margin-left:15px}
+.sb-figma-product .sb-content .grid{gap:24px;margin-block:32px}
+.sb-figma-product .sb-content .grid>div{border:0;border-radius:6px;background:#eef4ff;padding:30px}
+.sb-figma-product .sb-content [data-tabset]:not([data-panel]){margin-bottom:36px}
+.sb-figma-product .sb-content .wehago_01>.cont_txt{text-align:center!important;margin-bottom:70px}
+.sb-figma-product .sb-content .wehago_slide .swiper-slide{border:0;background:transparent;border-radius:0;gap:80px;align-items:center;padding:45px 0;margin:0}
+.sb-figma-product .sb-content .wehago_02>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 28px;text-align:center;padding:0}
+.sb-figma-product .sb-content .wehago_02>ul>li.first{grid-column:1/-1}
+.sb-figma-product .sb-content .wehago_02>ul>li{padding:0;border:0;background:transparent;list-style:none}
+.sb-v2.sb-product.sb-figma-product .sb-content .wehago_02 img.sb-wehago-illustration{width:140px!important;height:140px!important;max-height:140px!important;object-fit:contain;margin:0 auto}
+.sb-figma-product .sb-content .wehago_02>ul>li>.img{height:165px!important;min-height:0!important;padding:0!important;margin:0;display:flex;align-items:center;justify-content:center}
+.sb-figma-product .sb-content .wehago_02 .txt>b{display:block;margin:10px 0 16px;font-size:19px}
+.sb-figma-product .sb-content .wehago_02 .txt p{margin:6px 0;line-height:1.75;font-size:14px}
+.sb-figma-product .sb-content .wehago_02 .txt .flex{display:block}
+.sb-figma-product .sb-content .wehago_03>ul{display:block;padding:0;margin:0}
+.sb-figma-product .sb-content .wehago_03>ul>li{list-style:none;margin:0;padding:0}
+.sb-figma-product .sb-content .wehago_03 .txt>.icon{display:none}
+.sb-figma-product .sb-content .wehago_02 strong{display:block;font-size:21px;margin:12px 0}
+.sb-figma-product .sb-content .wehago_02 li li{font-size:14px;color:#797e85;line-height:1.9}
+.sb-figma-product .sb-content .wehago_03>.cont_txt{text-align:center!important;margin:50px auto}
+.sb-figma-product .sb-content .wehago_slide .txt ul:has(img){display:none}
+.sb-figma-product .omniesol .panel{display:none}.sb-figma-product .omniesol .panel.active{display:block}
+.sb-figma-product .omniesol .section{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:100px;padding:75px 0;margin:0;min-height:510px}
+.sb-figma-product .omniesol .section:nth-of-type(odd) .sec-visual{order:-1}
+.sb-figma-product .omniesol .prod-title{text-align:center;font-size:15px;color:#777;margin:30px auto 50px}
+.sb-figma-product .omniesol :is(.cards3,.cards2,.cards4,.cards5){display:grid;gap:22px;margin:32px 0}
+.sb-figma-product .omniesol .cards3{grid-template-columns:repeat(3,1fr)}
+.sb-figma-product .omniesol .cards2{grid-template-columns:repeat(2,1fr)}
+.sb-figma-product .omniesol .cards4{grid-template-columns:repeat(4,1fr)}
+.sb-figma-product .omniesol .cards5{grid-template-columns:repeat(5,1fr)}
+.sb-figma-product .omniesol .info-card{background:#edf3ff;border:0;border-radius:6px;padding:30px;color:#727982;font-size:14px;line-height:1.8}
+.sb-figma-product .omniesol .info-card h5{font-size:20px;color:#5785ea;margin:0 0 18px}
+.sb-figma-product .omniesol :is(.industry,.chips){display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.sb-figma-product .omniesol :is(.industry,.chips)>span{background:#f4f4f5;padding:6px 14px;border-radius:4px;color:#8a8e95;font-size:13px}
+.sb-figma-product .omniesol .band{position:relative;text-align:center;background:#e5efff url('../assets/subpages/sub-visual.png') center/cover;padding:70px 30px;margin:95px calc((1400px - 100vw)/2) 70px}
+.sb-figma-product .omniesol .band h3{font-size:32px;line-height:1.4;margin:0 0 20px}
+.sb-figma-product .omniesol .band .glow{color:#5e77e4}
+.sb-figma-product .omniesol .band p{max-width:850px;margin:0 auto;font-size:14px}
+.sb-figma-product .omniesol .band .chip{background:#5289e6;color:#fff}
+.sb-figma-product .omniesol h3{text-align:center;margin:65px 0 20px}.sb-figma-product .omniesol .sec-text h3{text-align:left;margin:0 0 20px}
+.sb-figma-product .sb-video-action{text-align:center;margin:0 0 30px}
+.sb-figma-product .omniesol .video-wrap{max-width:1000px;margin:40px auto 70px;aspect-ratio:16/9}
+.sb-figma-product .omniesol .video-wrap iframe{width:100%;height:100%;border:0;border-radius:16px}
+.sb-figma-product .alt-section>div{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;padding:65px 0}
+.sb-figma-product .alt-section:nth-of-type(even)>div>div:first-child{order:2}
+.sb-figma-product .sb-content .sb-ai-illustration{display:block;width:min(100%,390px)!important;height:360px!important;object-fit:contain;margin:auto}
+.sb-figma-product .alt-section h3{text-align:left;font-size:30px;line-height:1.4;margin:12px 0 24px}
+.sb-figma-product .alt-section p,.sb-figma-product .alt-section li{font-size:15px;color:#737a85;line-height:1.9}
+.sb-figma-product .alt-section ul{padding-left:18px;margin-top:24px}
+.sb-figma-product .alt-section li{margin-bottom:10px}
+.sb-figma-product #intro{text-align:center;background:#eef4ff;padding:55px 30px;border-radius:8px;margin:55px 0}
+.sb-figma-product .sb-content .pms .revers_wrap>div.sb-feature{min-height:440px}
+@media(max-width:1500px){.sb-figma-product .omniesol .band{margin-left:-50px;margin-right:-50px}}
+@media(max-width:1000px){
+ .sb-figma-product .sb-content{padding:80px 30px}.sb-figma-product .sb-content .sb-feature,.sb-figma-product .sb-content .sb-design-row,.sb-figma-product .omniesol .section{gap:40px;min-height:400px}
+ .sb-figma-product .sb-content .sb-product-tabs a{min-width:125px}
+ .sb-figma-product .omniesol .band{margin-inline:-30px}
+}
+@media(max-width:760px){
+ .sb-figma-product #soft-bank-renewal footer .footer-top>div{width:100%;max-width:100%;min-width:0}
+ .sb-figma-product #soft-bank-renewal footer .footer-logo{width:min(330px,100%)!important;max-width:100%!important;height:auto!important}
+ .sb-figma-product .alt-section>div{display:flex;flex-direction:column;gap:28px;padding:38px 0}
+ .sb-figma-product .alt-section:nth-of-type(even)>div>div:first-child{order:initial}
+ .sb-figma-product .sb-content .sb-ai-illustration{height:230px!important}
+ .sb-figma-product .alt-section h3{font-size:25px}
+ .sb-figma-product .sb-hero>div{min-height:570px!important;padding:40px 22px!important;justify-content:flex-start!important;text-align:center}
+ .sb-figma-product .sb-hero h1{max-width:100%!important;font-size:38px;margin-bottom:16px!important}
+ .sb-figma-product .sb-hero>div>p,.sb-figma-product .sb-hero>div>.sb-hero-description{max-width:100%;font-size:14px}
+ .sb-figma-product .sb-hero .sb-hero-asset{top:auto!important;bottom:20px;right:15%!important;width:70%!important;height:280px!important;translate:none}
+ .sb-figma-product .sb-content{padding:64px 22px}.sb-figma-product .sb-product-heading{margin-bottom:32px}
+ .sb-figma-product .sb-product-heading h2{font-size:29px}
+ .sb-figma-product .sb-content .sb-product-tabs{gap:8px;margin-bottom:36px}.sb-figma-product .sb-content .sb-product-tabs a{min-width:0;font-size:12px;min-height:40px;padding:10px 17px}
+ .sb-figma-product .sb-content .sb-feature,.sb-figma-product .sb-content .sb-design-row,.sb-figma-product .sb-content .wehago_slide .swiper-slide,.sb-figma-product .omniesol .section{display:flex;flex-direction:column;gap:30px;min-height:0;padding:40px 0!important}
+ .sb-figma-product .sb-content .sb-design-row>:is(.cont_txt,.txt),.sb-figma-product .sb-content .sb-feature>.cont_txt,.sb-figma-product .omniesol .section>.sec-text{order:0;width:100%}
+ .sb-figma-product .sb-content .sb-design-row>.img,.sb-figma-product .sb-content .sb-feature>.img,.sb-figma-product .omniesol .section>.sec-visual{order:1;width:100%}
+ .sb-figma-product .sb-content img.sb-design-mockup{max-height:340px!important}
+ .sb-figma-product .sb-content .grid[class*='grid-cols-'],.sb-figma-product .omniesol :is(.cards2,.cards3,.cards4,.cards5){grid-template-columns:1fr}
+ .sb-figma-product .sb-content .wehago_02>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+ .sb-figma-product .omniesol .band{margin:55px -22px 35px;padding:45px 22px}.sb-figma-product .omniesol .band h3{font-size:25px}
+ .sb-figma-product .sb-content .cont_txt h5,.sb-figma-product .sb-content .txt>strong,.sb-figma-product .sec-text h3{font-size:26px}
+}
+/* OmniEsol board: full-width bands and consistent two-column feature rows. */
+.sb-page-product-omniesol .sb-content{max-width:1600px;padding:140px 50px 0}
+.sb-page-product-omniesol .sb-content .inConts1720{width:100%;max-width:100%}
+.sb-page-product-omniesol .omniesol .section{overflow:visible;min-height:600px;gap:100px;padding:100px 0;background:none}
+.sb-page-product-omniesol .omniesol .section>.sec-visual{order:0;min-width:0}
+.sb-page-product-omniesol .omniesol .section[data-omni-side=left]>.sec-visual{order:-1}
+.sb-page-product-omniesol .omniesol .section>.sec-text{min-width:0}
+.sb-page-product-omniesol .omniesol .sec-text h3{font-size:34px;line-height:1.3;text-align:left}
+.sb-page-product-omniesol .omniesol .sec-text ul{padding-left:18px;font-size:14px;line-height:1.85}
+.sb-page-product-omniesol .omniesol .sec-text .chips{justify-content:flex-start;gap:8px}
+.sb-page-product-omniesol .omniesol .band,.sb-figma-product .sb-content .sb-contact-banner{box-sizing:border-box;width:var(--product-viewport,100%);max-width:none!important;margin-left:calc((100% - var(--product-viewport,100%))/2)!important;margin-right:calc((100% - var(--product-viewport,100%))/2)!important;background:linear-gradient(100deg,rgba(238,247,255,.78),rgba(248,239,255,.78)),url('../assets/subpages/contact-gradient.png') center/cover no-repeat;border:0;border-radius:0;text-align:center;padding:85px max(24px,calc((var(--product-viewport,100vw) - 1450px)/2))!important}
+.sb-page-product-omniesol .omniesol .band{margin-top:100px;margin-bottom:60px;min-height:425px;display:flex;flex-direction:column;justify-content:center}
+.sb-page-product-omniesol .omniesol .band h3{margin:0 0 18px;font-size:34px}
+.sb-page-product-omniesol .omniesol .band .chips{margin-bottom:0}
+.sb-page-product-omniesol .omniesol>.cards3{padding-bottom:0!important}
+.sb-page-product-omniesol .omniesol>.industry{padding-bottom:0!important}
+.sb-figma-product .sb-content .sb-contact-banner{margin-top:100px;margin-bottom:0;min-height:360px;color:#293953}
+.sb-figma-product .sb-contact-banner>div{background:none!important;padding:0!important}
+.sb-figma-product .sb-contact-banner :is(h2,h3){margin:0 0 20px!important;text-align:center;font-size:32px;line-height:1.4;color:#293953}
+.sb-figma-product .sb-contact-banner p{margin:0 0 30px;color:#596f9c;line-height:1.8}
+.sb-figma-product .sb-contact-banner .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+.sb-figma-product .sb-contact-banner .btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border-radius:99px;background:#4b91e9;color:white}
+.sb-figma-product .sb-contact-banner .btns a.ghost{background:#315ddb}
+@media(max-width:760px){
+.sb-page-product-omniesol .sb-content{padding:64px 22px 0}
+.sb-page-product-omniesol .omniesol .section{min-height:0;gap:30px;padding:45px 0!important}
+.sb-page-product-omniesol .omniesol .section[data-omni-side]>.sec-visual{order:1}
+.sb-page-product-omniesol .omniesol .sec-text h3{font-size:26px}
+.sb-page-product-omniesol .omniesol .band,.sb-figma-product .sb-content .sb-contact-banner{padding:50px 24px!important;min-height:0;margin-top:55px}
+.sb-page-product-omniesol .omniesol .band h3,.sb-figma-product .sb-contact-banner :is(h2,h3){font-size:25px}
+}
+.sb-page-product-omniesol .omniesol .tag-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.sb-page-product-omniesol #soft-bank-renewal .omniesol .section>.sec-text.sb-feature-copy .tag-row{justify-content:flex-start;text-align:left}
+.sb-page-product-omniesol .omniesol .tag{font-size:14px;background:#2874ed;color:#fff;padding:5px 12px;border-radius:3px}
+.sb-page-product-omniesol .omniesol .mod-title{text-align:center;margin:100px 0 35px}
+.sb-page-product-omniesol .omniesol .mod-title h3{margin:8px 0 18px;font-size:30px}
+.sb-page-product-omniesol .omniesol .mod-title p{font-size:14px;color:#7b818a}
+.sb-page-product-omniesol .omniesol .feature-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.sb-page-product-omniesol .omniesol .feature-box{padding:30px;background:#edf3ff;border-radius:5px;font-size:14px;color:#737d8c;line-height:1.8}
+.sb-page-product-omniesol .omniesol .feature-box h4{font-size:20px;color:#5983e9;margin:0 0 15px}
+.sb-page-product-omniesol .omniesol .feature-box ul{padding-left:17px;margin:0;list-style:disc}
+.sb-page-product-omniesol .omniesol .sb-more-modules{grid-template-columns:repeat(15,minmax(0,1fr))}
+.sb-page-product-omniesol .omniesol .sb-more-modules>.feature-box{grid-column:span 3;padding:24px}
+.sb-page-product-omniesol .omniesol .sb-more-modules>.feature-box:nth-child(n+6){grid-column:span 5}
+@media(max-width:760px){.sb-page-product-omniesol .omniesol .feature-wrap{grid-template-columns:1fr}.sb-page-product-omniesol .omniesol .sb-more-modules>.feature-box{grid-column:auto}.sb-page-product-omniesol .omniesol .mod-title{margin-top:60px}}
+@media(max-width:760px){.sb-page-product-omniesol .omniesol .sb-more-modules>.feature-box:nth-child(n){grid-column:auto}}
+/* ONE AI: centered editorial layout, matching the supplied design board. */
+.sb-page-product-oneai .oneai-readdy{max-width:1200px;margin:auto;padding:0}
+.sb-page-product-oneai .sb-content #intro{background:none;padding:50px 0 90px;margin:0 auto;text-align:center}
+.sb-page-product-oneai .sb-ai-brand{display:block;width:min(100%,760px);height:auto;max-height:560px;object-fit:contain;margin:0 auto 55px}
+.sb-page-product-oneai #intro h2{font-size:32px;line-height:1.45;margin:0 auto 24px;max-width:900px}
+.sb-page-product-oneai #intro p{max-width:1000px;margin:auto;color:#747b85;font-size:15px;line-height:1.9}
+.sb-page-product-oneai .sb-ai-values{background:#fafafa;padding:45px 30px}
+.sb-page-product-oneai .alt-section>div{display:flex;flex-direction:column;gap:36px;padding:65px 0}
+.sb-page-product-oneai .alt-section>div>.sb-ai-copy{order:0!important;width:100%;text-align:center}
+.sb-page-product-oneai .alt-section>div>.sb-ai-visual{order:1!important;width:100%;max-width:1100px}
+.sb-page-product-oneai .alt-section h3{max-width:760px;margin:12px auto 24px;text-align:center;font-size:32px;line-height:1.4;text-wrap:balance}
+.sb-page-product-oneai .alt-section .sb-ai-copy>span{color:#6385e9;font-size:14px}
+.sb-page-product-oneai .alt-section p{margin:8px auto;max-width:1000px;line-height:1.9}
+.sb-page-product-oneai .alt-section .sb-ai-copy>ul{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
+.sb-page-product-oneai .alt-section .sb-ai-copy>ul>li{border:1px solid #a6bbff;border-radius:5px;padding:7px 12px;margin:0;color:#6280d6;font-size:13px;line-height:1.5}
+.sb-page-product-oneai .alt-section .sb-ai-copy>ul>li>span:first-child:has(i){display:none}
+.sb-v2.sb-product.sb-page-product-oneai .sb-content img.sb-ai-diagram{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;border-radius:0;margin:0 auto}
+.sb-page-product-oneai .sb-ai-visual>div{background:none;box-shadow:none;overflow:visible;border-radius:0}
+.sb-page-product-oneai #usage,.sb-page-product-oneai #features,.sb-page-product-oneai #downloads{margin-top:100px;scroll-margin-top:110px}
+.sb-page-product-oneai #downloads>.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sb-page-product-oneai #downloads .sb-resource-card{padding:0;background:#fff;border:1px solid #e0e7f3;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sb-page-product-oneai #downloads .sb-resource-visual{height:190px;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#edf6ff,#f3edff)}
+.sb-page-product-oneai #downloads .sb-resource-visual img{width:140px;height:140px;object-fit:contain}
+.sb-page-product-oneai #downloads .sb-resource-card>div:last-child{display:flex;flex-direction:column;flex:1;padding:24px}
+.sb-page-product-oneai #downloads h3{font-size:17px;line-height:1.6;margin:0 0 16px;text-align:left}
+.sb-page-product-oneai #downloads p{font-size:14px;line-height:1.8;color:#778395;margin:0 0 24px}
+.sb-page-product-oneai #soft-bank-renewal #downloads .sb-resource-card .sb-product-cta{margin:auto 0 0!important;width:100%;height:48px;min-height:48px!important;flex-shrink:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center}
+@media(max-width:900px){.sb-page-product-oneai #downloads>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.sb-page-product-oneai .sb-ai-values{padding:20px;background:#fafafa}
+.sb-page-product-oneai .alt-section>div{padding:40px 0;gap:26px}
+.sb-page-product-oneai .alt-section h3,.sb-page-product-oneai #intro h2{font-size:25px}
+.sb-page-product-oneai .sb-ai-brand{margin-bottom:30px}
+.sb-page-product-oneai #downloads>.grid{grid-template-columns:1fr}
+.sb-page-product-oneai #intro p,.sb-page-product-oneai .alt-section p{font-size:14px}
+}
+/* Shared bottom CTA, independent of the main page's inline .cta button rules. */
+.sb-v2.sb-product .sb-content section.sb-contact-banner{display:block!important;height:auto!important;min-height:360px;white-space:normal;font-weight:400;line-height:1.6}
+.sb-v2.sb-product .sb-content .sb-contact-banner>.sb-contact-inner{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:1200px;margin:0 auto;gap:0;text-align:center}
+.sb-v2.sb-product .sb-contact-inner>:is(h2,h3){width:100%;max-width:900px;font-size:32px;line-height:1.4;margin:0 0 24px!important;text-wrap:balance}
+.sb-v2.sb-product .sb-contact-inner>p{width:100%;max-width:1050px;margin:0 0 28px;font-size:15px;line-height:1.85}
+.sb-v2.sb-product .sb-contact-inner>.sb-product-cta{margin:8px 0 0!important;min-height:48px!important;padding:12px 28px!important;width:auto;max-width:100%;white-space:normal}
+.sb-v2.sb-product .sb-contact-inner>.sb-product-cta+p{margin:24px 0 0;font-size:13px}
+.sb-v2.sb-product .sb-contact-inner>.btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;width:100%}
+@media(max-width:600px){.sb-v2.sb-product .sb-content section.sb-contact-banner{min-height:0}.sb-v2.sb-product .sb-contact-inner>:is(h2,h3){font-size:25px}.sb-v2.sb-product .sb-contact-inner>p{font-size:14px}}
+.sb-figma-product .sb-wehago-connected{text-align:center;padding:80px 24px;margin:50px 0;background:#eee7ff;background-image:linear-gradient(100deg,rgba(239,233,255,.84),rgba(232,222,255,.84)),url('../assets/products-bg.png');background-position:center;background-size:cover;background-repeat:no-repeat}
+.sb-figma-product .sb-wehago-connected h2{font-size:26px;line-height:1.5;margin:0 auto 25px;max-width:1000px}
+.sb-service-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+.sb-service-tags span{border:1px solid #b9cbff;padding:5px 12px;border-radius:4px;font-size:13px;color:#6486d6}
+.sb-figma-product .sb-wehago-connected .sb-service-tags span{background:#1746b4;border-color:#1746b4;color:#fff}
+.sb-wehago-ecosystem{width:min(100%,826px);margin:auto}
+.sb-wehago-ecosystem picture,.sb-wehago-ecosystem img{display:block;width:100%;height:auto}
+.sb-figma-product .sb-wehago-connected .sb-wehago-leaflet{margin-top:28px}
+.sb-figma-product .wehago_05{padding:60px 0;margin:0}
+.sb-figma-product .wehago_05>.cont_txt{text-align:center!important;margin-bottom:40px}
+.sb-figma-product .video__wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;margin:0}
+.sb-figma-product .video__wrap>li{list-style:none;border:1px solid #e0e8f5;border-radius:16px;overflow:hidden;background:#fff}
+.sb-figma-product .video__wrap>li>a{display:block;position:relative}
+.sb-figma-product .video__wrap>li>a:after{content:'▶';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#315ddbde;color:#fff}
+.sb-figma-product .video__wrap img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block}
+.sb-figma-product .video__wrap>li>b{display:block;padding:20px;font-size:16px;line-height:1.6}
+@media(max-width:760px){.sb-figma-product .video__wrap{grid-template-columns:1fr}.sb-figma-product .sb-wehago-connected{padding:45px 20px}.sb-figma-product .sb-wehago-connected h2{font-size:22px}}
+.sb-page-product-oneai #cases>.grid>div>span{font-weight:700}
+.sb-v2.sb-product.sb-page-product-oneai .sb-content img.sb-mobile-icon{display:block;width:140px!important;height:140px!important;max-height:140px!important;object-fit:contain;margin:0 auto 24px}
+.sb-page-product-oneai #mobile>.grid>div h3{margin:0 0 24px;font-size:26px}
+@media(max-width:600px){.sb-v2.sb-product.sb-page-product-oneai .sb-content img.sb-mobile-icon{width:115px!important;height:115px!important}}
+.sb-figma-product .sb-content .sb-pms-gw{margin:80px 0;padding:64px 40px;background:#f5f8ff;border:1px solid #e4ecfa;border-radius:28px}
+.sb-pms-gw .sb-gw-heading{text-align:center;max-width:820px;margin:0 auto 44px}
+.sb-pms-gw :is(.sb-gw-heading,.sb-gw-expansion)>span{display:block;color:#4b83dc;font-size:12px;font-weight:750;letter-spacing:.12em;margin-bottom:12px}
+.sb-figma-product .sb-content .sb-gw-heading h2{font-size:clamp(28px,3vw,36px);line-height:1.35;margin:0 0 20px}
+.sb-pms-gw .sb-gw-heading p{font-size:16px;color:#52637b;line-height:1.85;margin:0;word-break:keep-all}
+.sb-figma-product .sb-content .sb-gw-label{font-size:20px;line-height:1.4;margin:0 0 20px;text-align:left}
+.sb-pms-gw .sb-gw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sb-figma-product .sb-content .sb-gw-card{padding:28px;background:#fff;border:1px solid #e2eafa;border-radius:20px;text-align:left;min-width:0;margin:0}
+.sb-figma-product .sb-content .sb-gw-card>img{width:96px;height:96px;object-fit:contain;margin:0 0 22px}
+.sb-figma-product .sb-content .sb-gw-card h4{font-size:21px;font-weight:750;line-height:1.45;margin:0 0 14px;letter-spacing:-.035em}
+.sb-pms-gw .sb-gw-card p{font-size:16px;line-height:1.85;color:#52637b;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.sb-pms-gw .sb-gw-expansion{margin:32px 0 0;padding:32px;border-radius:18px;background:linear-gradient(110deg,#e8f1ff,#eeecff);text-align:center}
+.sb-figma-product .sb-content .sb-gw-expansion h3{font-size:23px;line-height:1.4;margin:0 0 14px}
+.sb-pms-gw .sb-gw-expansion p{max-width:820px;margin:0 auto;color:#52637b;font-size:16px;line-height:1.85;word-break:keep-all}
+@media(max-width:1000px){.sb-figma-product .sb-content .sb-pms-gw{padding:40px 24px}.sb-pms-gw .sb-gw-grid{gap:14px}.sb-figma-product .sb-content .sb-gw-card{padding:22px 18px}.sb-figma-product .sb-content .sb-gw-card h4{font-size:19px}}
+@media(max-width:760px){.sb-figma-product .sb-content .sb-pms-gw{margin:40px 0;padding:32px 18px;border-radius:20px}.sb-pms-gw .sb-gw-grid{grid-template-columns:1fr}.sb-pms-gw .sb-gw-heading{margin-bottom:32px}.sb-figma-product .sb-content .sb-gw-card{padding:24px}.sb-pms-gw .sb-gw-expansion{padding:26px 20px;margin-top:20px}.sb-pms-gw .sb-gw-card p{font-size:15px}.sb-figma-product .sb-content .sb-gw-card>img{width:80px;height:80px;margin-bottom:16px}}
+:is(.sb-page-product-wehago-cooperation,.sb-page-product-wehago-linkedservice) .sb-content :is(.wehago_01,.wehago_03) .txt>strong{display:block;margin:0 0 14px}
+:is(.sb-page-product-wehago-cooperation,.sb-page-product-wehago-linkedservice) .sb-content :is(.wehago_01,.wehago_03) .txt>b{display:block;line-height:1.75;margin:0 0 18px}
+.sb-figma-product .sb-content .sb-nonprofit-process .sb-process-icon{display:block;width:128px;height:128px;max-height:128px;object-fit:contain;margin:16px auto 24px}@media(max-width:760px){.sb-figma-product .sb-content .sb-nonprofit-process .sb-process-icon{width:104px;height:104px;margin:12px auto 20px}}
+.sb-content [data-np-page][hidden]{display:none!important}.sb-content [data-np-page]>.contWrap{width:100%;max-width:100%;margin:0}.sb-content [data-np-page] .sb-design-mockup{height:auto;object-fit:contain}
+.sb-page-product-nonprofit-intro .sb-content .sb-nonprofit-introduction{background:#fff;text-align:center;padding:44px 24px 70px;margin:0 auto;max-width:1200px}.sb-page-product-nonprofit-intro .sb-content .sb-nonprofit-hero{display:block;width:min(480px,100%);height:auto;max-height:none;object-fit:contain;margin:0 auto 36px}.sb-page-product-nonprofit-intro .sb-nonprofit-introduction h2{max-width:1050px;margin:0 auto 24px;line-height:1.5;text-wrap:balance}.sb-page-product-nonprofit-intro .sb-nonprofit-introduction p{max-width:1000px;margin:0 auto;line-height:1.9}.sb-page-product-nonprofit-intro .sb-nonprofit-introduction br{display:none}@media(max-width:760px){.sb-page-product-nonprofit-intro .sb-content .sb-nonprofit-introduction{padding:28px 0 40px}.sb-page-product-nonprofit-intro .sb-content .sb-nonprofit-hero{width:min(320px,90%);margin-bottom:24px}}
+.sb-figma-product .sb-content .grid>div>span:first-child,
+.sb-figma-product .sb-content :is(.info-card,.feature-card,.sb-gw-card)>:is(h3,h4),
+.sb-figma-product .sb-content .feature-box h4{color:#2b61d6;font-weight:700}
+.sb-page-product-omniesol .omniesol #panel-erp>.industry{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;max-width:1200px;margin:25px auto;text-align:center}
+.sb-page-product-omniesol .omniesol #panel-erp>.industry>span{display:flex;align-items:center;justify-content:center;padding:9px 6px;word-break:keep-all}
+@media(max-width:1100px){.sb-page-product-omniesol .omniesol #panel-erp>.industry{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.sb-page-product-omniesol .omniesol #panel-erp>.industry{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.sb-figma-product .sb-hero>div>p:first-of-type{color:#2b61d6;font-weight:600}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;box-sizing:border-box;width:100%;max-width:1400px;padding:4px;margin-top:26px;border:1px solid #e7e9ee;border-radius:999px;background:#f4f5f7;position:relative;z-index:2}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;font-size:13px;line-height:20px;min-height:42px;padding:7px 12px;white-space:nowrap;border:0;border-radius:999px;background:transparent;color:#66758a;box-shadow:none}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a[aria-current="page"]{background:#fff;color:#12213a;font-weight:600;box-shadow:0 1px 4px #182a3d12}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a:not([aria-current]):hover{background:#ffffff80;color:#12213a}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a:focus-visible{outline:3px solid #2b61d6;outline-offset:2px}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-product-tab-icon{display:block;flex:0 0 28px;width:28px;height:28px;max-width:none;object-fit:contain;border:0;background:transparent;pointer-events:none}
+@media(max-width:1100px){.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:28px}}
+@media(max-width:760px){.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;gap:4px;border-radius:24px}.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a{font-size:12px;line-height:18px;padding:8px 6px;gap:8px;white-space:normal}.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a span{min-width:0;word-break:keep-all}.sb-figma-product #soft-bank-renewal .sb-hero .sb-product-tab-icon{flex-basis:24px;width:24px;height:24px}}
+.sb-v2.sb-figma-product .sb-hero>div{min-height:720px!important}
+@media(max-width:760px){
+ .sb-v2.sb-figma-product .sb-hero>div{min-height:0!important;padding:36px 20px 30px!important;align-items:center}
+ .sb-v2.sb-figma-product .sb-hero .sb-hero-asset{position:static;order:2;top:auto!important;bottom:auto;right:auto!important;width:190px!important;height:170px!important;margin:12px auto 18px;translate:none;--float-base-y:0px}
+ .sb-v2.sb-figma-product .sb-hero .sb-hero-products{order:3}
+}
+.sb-figma-product .sb-content .wehago_02>ul>li.first>b{display:block;color:#2b61d6;font-size:16px;font-weight:600;margin-bottom:14px}
+.sb-figma-product .sb-content .wehago_02>ul>li.first>strong{font-size:40pt;line-height:1.3;margin:0 0 24px;letter-spacing:-.04em}
+@media(max-width:760px){.sb-figma-product .sb-content .wehago_02>ul>li.first>strong{font-size:34px}}
+.sb-page-product-omniesol .omniesol .omni-custom-visual img{width:100%;height:auto;max-height:none;object-fit:contain;background:transparent;border:0;box-shadow:none}
+.sb-page-product-omniesol .omniesol .section.omni-dual-section{grid-template-columns:1fr;gap:40px}
+.sb-page-product-omniesol .omniesol .omni-dual-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}
+@media(max-width:760px){.sb-page-product-omniesol .omniesol .omni-dual-visual{gap:10px}}
+.sb-page-product-wehago-extraservice .sb-content .txt>strong{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 16px}
+.sb-page-product-wehago-extraservice .sb-content .txt>b{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;margin:0 0 20px}
+.sb-page-product-wehago-extraservice .sb-content :is(.txt,.cont_txt) p{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
+.sb-page-product-pms .sb-content .sb-pms-diagram{position:relative;width:100%;max-width:1200px;margin:36px auto 0;padding:0}
+.sb-page-product-pms .sb-content .sb-pms-diagram img{display:block;width:100%;max-width:none;max-height:none;height:auto;margin:0;background:transparent;border:0;box-shadow:none}
+.sb-page-product-pms .sb-content .img_faetures .cont_img{width:100%;max-width:none;overflow:visible}
+.sb-page-product-pms .sb-pms-diagram-details{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+ .sb-page-product-pms .sb-content .sb-pms-diagram{margin-top:24px}
+ .sb-page-product-pms .sb-pms-diagram-details{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:grid;gap:12px;margin-top:24px;text-align:left}
+ .sb-page-product-pms .sb-pms-diagram-details>section{padding:20px;background:#fff;border:1px solid #dce7f6;border-radius:16px}
+ .sb-page-product-pms .sb-content .sb-pms-diagram-details h4{margin:0 0 12px;color:#235ab6;font-size:18px;line-height:1.4}
+ .sb-page-product-pms .sb-content .sb-pms-diagram-details ul{display:block;margin:0;padding:0 0 0 18px;list-style:disc}
+ .sb-page-product-pms .sb-content .sb-pms-diagram-details li{display:list-item;margin:0 0 7px;padding:0;font-size:14px;color:#52637b;line-height:1.4;word-break:keep-all}
+ .sb-page-product-pms .sb-content .sb-pms-diagram-details li:last-child{margin-bottom:0}
+ .sb-page-product-pms .sb-pms-gw .sb-gw-expansion{padding:24px 12px}
+}
+/* User-supplied AX background; adjacent final sections share an edge. */
+.sb-page-product-omniesol .omniesol .band:not(.first){margin-bottom:0!important;background:linear-gradient(100deg,rgba(238,247,255,.72),rgba(248,239,255,.72)),url('../assets/subpages/omniesol-ax-bg.png') center/cover no-repeat}
+.sb-page-product-omniesol .sb-content .sb-contact-banner{margin-top:clamp(80px,8vw,140px)!important}
+/* Keep the established image layout while serving compact high-resolution assets. */
+.sb-highres-picture{display:contents}
+.sb-figma-product #soft-bank-renewal .sb-two-line-title{width:100%;max-width:1100px;margin-inline:auto!important;text-wrap:initial}
+.sb-figma-product #soft-bank-renewal .sb-title-line{display:block!important;white-space:nowrap;max-width:100%;line-height:inherit;letter-spacing:inherit}
+/* Steps & Step Cards (Cloud 관제 서비스, DEWS Platform 구성요소, ONE AI 자산화) */
+.sb-page-product-omniesol .omniesol .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:32px 0 60px}
+.sb-page-product-omniesol .omniesol .step{background:#edf3ff;border:1px solid #e0ebff;border-radius:12px;padding:30px 24px;transition:transform .2s ease,box-shadow .2s ease}
+.sb-page-product-omniesol .omniesol .step:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(43,97,214,.08)}
+.sb-page-product-omniesol .omniesol .step .num{color:#2b61d6;font-weight:700;font-size:13px;letter-spacing:.05em;margin-bottom:12px;text-transform:uppercase}
+.sb-page-product-omniesol .omniesol .step h5{color:#1D1D1F!important;font-weight:700!important;font-size:20px;line-height:1.4;margin:0 0 12px}
+.sb-page-product-omniesol .omniesol .step p{color:#636a77;font-size:14px;line-height:1.7;margin:0;word-break:keep-all}
+@media(max-width:900px){.sb-page-product-omniesol .omniesol .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:550px){.sb-page-product-omniesol .omniesol .steps{grid-template-columns:1fr;gap:14px}.sb-page-product-omniesol .omniesol .step{padding:24px 20px}}
+
+/* Non-profit Intro function cards styling */
+.sb-page-product-nonprofit-intro .sb-nonprofit-functions [data-panel] .grid>div{background:#edf3ff!important;border:1px solid #e0ebff!important;border-radius:12px!important;padding:28px 24px!important}
+.sb-page-product-nonprofit-intro .sb-nonprofit-functions [data-panel] .grid>div span{background:none!important;background-color:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;color:#2b61d6!important;font-weight:700!important;font-size:13px!important;letter-spacing:.02em!important;display:block!important;width:auto!important;margin-bottom:10px!important}
+.sb-page-product-nonprofit-intro .sb-nonprofit-functions [data-panel] .grid>div h3{color:#1D1D1F!important;font-weight:700!important;font-size:18px!important;line-height:1.4!important;margin:0 0 12px!important}
+.sb-page-product-nonprofit-intro .sb-nonprofit-functions [data-panel] .grid>div p{color:#555d6b!important;font-weight:400!important;font-style:normal!important;font-size:14px!important;line-height:1.75!important;margin:0!important}
+
+
+
+/* WEHAGO features title left alignment with content grid */
+:is(.sb-figma-product,.sb-page-product-wehago-linkedservice,.sb-page-product-wehago-extraservice,.sb-page-product-wehago-cooperation) .sb-content .wehago_04 > .cont_txt {text-align:left!important;margin-bottom:40px!important;padding-left:0!important}
+:is(.sb-figma-product,.sb-page-product-wehago-linkedservice,.sb-page-product-wehago-extraservice,.sb-page-product-wehago-cooperation) .sb-content .wehago_04 > .cont_txt > b {display:block;color:var(--product-blue,#2b61d6);font-size:15px;font-weight:600;margin-bottom:8px;text-align:left!important}
+:is(.sb-figma-product,.sb-page-product-wehago-linkedservice,.sb-page-product-wehago-extraservice,.sb-page-product-wehago-cooperation) .sb-content .wehago_04 > .cont_txt h5 {font-size:clamp(25px,2.2vw,36px);line-height:1.35;letter-spacing:-.045em;color:var(--product-ink,#34373d);font-weight:700;margin:0;text-align:left!important}
+
+
+
+
+
+/* Centered, generous product presentation, shared by current and future pages. */
+#soft-bank-renewal .sb-content .sb-centered-feature,
+#soft-bank-renewal .sb-content .sb-feature,
+#soft-bank-renewal .sb-content .sb-design-row,
+#soft-bank-renewal .omniesol .section,
+#soft-bank-renewal .alt-section>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:40px!important;width:100%!important;max-width:1280px!important;margin:0 auto!important;padding:80px 0!important;min-height:0!important}
+#soft-bank-renewal .sb-content :is(.cont_txt,.txt,.sec-text,.mod-title,.sb-gw-heading,.sb-gw-label,.sb-gw-card,.sb-gw-expansion){text-align:center!important;width:100%;max-width:1100px;margin-inline:auto!important}
+.sb-figma-product #soft-bank-renewal :is(h2,h3,h4,h5,.sec-label){text-align:center!important}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.info-card,.feature-card,.feature-box,.grid>div,.step){text-align:center!important}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.alt-section li,.sec-text,.feature-box>div){font-size:16px;line-height:1.65}
+#soft-bank-renewal .sb-centered-feature>:is(.cont_txt,.txt,.sec-text){order:0!important;flex:none!important}
+#soft-bank-renewal .sb-centered-feature>:is(.img,.sec-visual,.sb-generated-panel,.cont_img){order:1!important;width:100%!important;max-width:1200px!important;height:auto!important;margin:0 auto!important;flex:none!important;position:relative;inset:auto;transform:none}
+#soft-bank-renewal .sb-content img.sb-design-mockup{width:100%!important;max-width:1200px!important;height:auto!important;max-height:none!important;object-fit:contain;margin:0 auto!important;animation:none!important}
+#soft-bank-renewal .omniesol .omni-dual-visual{display:flex;flex-direction:column;gap:36px}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-laptop-mockup{width:100%;max-width:1200px;margin-inline:auto;animation:none}
+.sb-figma-product #soft-bank-renewal .sb-content .pms :is(.cont_img,.img_faetures){max-width:100%;width:100%;margin-inline:auto}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.sb-laptop-screen img,.sb-ai-diagram){max-height:none!important;height:auto!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-ai-diagram{width:100%!important;max-width:1200px!important}
+.sb-figma-product #soft-bank-renewal .alt-section>div>div{width:100%;max-width:1200px;order:initial!important;text-align:center}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.cont_txt,.txt,.sec-text) :is(p,b,strong){max-width:1100px;margin-inline:auto;white-space:normal;overflow-wrap:anywhere}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.cont_txt,.txt,.sec-text) p br{display:none}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.cont_txt,.txt,.sec-text) :is(ul,.flex){justify-content:center}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.cont_txt,.txt,.sec-text) li{font-size:16px;line-height:1.65}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.txt>b,.cont_txt>b){display:block}
+.sb-figma-product #soft-bank-renewal .sb-content .cont_txt>b{text-align:center!important}
+.sb-page-product-nonprofit-intro #soft-bank-renewal .sb-nonprofit-functions [data-panel] .grid>div h3{font-size:28px!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-connected h2{font-size:clamp(30px,3vw,42px);margin-bottom:22px}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-connected>p{max-width:1100px;margin:0 auto 36px}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-product-cta{display:inline-flex;margin:24px auto 0!important}
+.sb-figma-product #soft-bank-renewal .sb-hero>div{align-items:center;text-align:center;padding:64px 24px!important;min-height:0!important}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-asset{position:relative;inset:auto!important;translate:none;width:min(400px,80vw)!important;height:280px!important;margin:0 auto 28px;order:0;--float-base-y:0px}
+.sb-figma-product #soft-bank-renewal .sb-hero>div>.sb-hero-description{max-width:1000px;font-size:16px;line-height:1.65}
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products{max-width:100%;justify-content:center;order:4}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-gw-card>img{margin-inline:auto}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.cards3,.cards4,.cards5,.wehago_02>ul){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sb-figma-product #soft-bank-renewal .sb-content :is(.sb-gw-grid,.steps){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){
+ .sb-figma-product #soft-bank-renewal .sb-content{padding:56px 20px}
+ #soft-bank-renewal .sb-content :is(.sb-centered-feature,.sb-feature,.sb-design-row),#soft-bank-renewal .omniesol .section,#soft-bank-renewal .alt-section>div{padding:48px 0!important;gap:28px!important}
+ .sb-figma-product #soft-bank-renewal .sb-content :is(.cards2,.cards3,.cards4,.cards5,.wehago_02>ul,.sb-gw-grid,.steps){grid-template-columns:1fr}
+ .sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-asset{height:210px!important}
+ .sb-figma-product #soft-bank-renewal .sb-content .sb-product-tabs a{min-width:0;white-space:normal}
+ .sb-figma-product #soft-bank-renewal .sb-content .omniesol .band{margin-inline:-20px;padding-inline:20px}
+}
+.sb-figma-product #soft-bank-renewal .sb-pms-screen-mockup{padding:10px;border-radius:18px;width:100%;max-width:1200px}
+.sb-figma-product #soft-bank-renewal .sb-pms-screen-mockup .sb-laptop-screen{aspect-ratio:auto;display:block;background:#fff;line-height:0}
+.sb-figma-product #soft-bank-renewal .sb-pms-screen-picture{display:block;width:100%}
+.sb-figma-product #soft-bank-renewal .sb-pms-screen-picture img{display:block;width:100%!important;height:auto!important;max-height:none;object-fit:contain;margin:0!important}
+.sb-figma-product #soft-bank-renewal .sb-pms-workflow{width:100%;height:auto;max-width:1200px}
+@media(max-width:600px){.sb-figma-product #soft-bank-renewal .sb-pms-screen-mockup{padding:5px;border-radius:10px}}
+.sb-figma-product #soft-bank-renewal .sb-frontal-monitor{width:100%;max-width:1200px;margin:20px auto 32px;perspective:none;transform:none}
+.sb-figma-product #soft-bank-renewal .sb-frontal-display{padding:12px 12px 0;background:#171b24;border-radius:20px 20px 0 0;border:1px solid #4c5260;overflow:hidden}
+.sb-figma-product #soft-bank-renewal .sb-frontal-screen{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;transform:none!important;animation:none!important;margin:0 auto!important}
+.sb-figma-product #soft-bank-renewal .sb-frontal-chin{height:30px;background:linear-gradient(#eceff3,#c7cbd2);border-radius:0 0 16px 16px}
+.sb-figma-product #soft-bank-renewal .sb-frontal-stand{height:60px;width:15%;margin:auto;background:linear-gradient(#9199a5,#e7e9ed);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.sb-figma-product #soft-bank-renewal .sb-frontal-foot{height:12px;width:32%;margin:auto;border-radius:50%;background:linear-gradient(#f6f7f8,#9ba3af);box-shadow:0 9px 18px #172a4426}
+.sb-figma-product #soft-bank-renewal .sb-faithful-reference{width:100%;max-width:1200px;margin:20px auto 32px}
+@media(max-width:600px){.sb-figma-product #soft-bank-renewal .sb-frontal-display{padding:5px 5px 0;border-radius:9px 9px 0 0}.sb-figma-product #soft-bank-renewal .sb-frontal-chin{height:16px}.sb-figma-product #soft-bank-renewal .sb-frontal-stand{height:26px}}
+.sb-frontal-picture{display:block;width:100%}
+/* Scale product previews once at their outer frame; keep zoomed images full size. */
+.sb-figma-product #soft-bank-renewal .sb-content :is(.sb-faithful-reference,.sb-frontal-monitor,.sb-laptop-mockup){width:84%;max-width:1008px;margin-inline:auto}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-device-scene{width:84%;max-width:974.4px;margin-inline:auto}
+.sb-figma-product #soft-bank-renewal .sb-device-scene{position:relative;container-type:inline-size;width:100%;max-width:1160px;margin:24px auto 40px;isolation:isolate}
+.sb-device-desktop{position:absolute;top:0}
+.sb-device-desktop-bezel{padding:calc(var(--device-unit)*12);background:#20242d;border-radius:calc(var(--device-unit)*18) calc(var(--device-unit)*18) 0 0;box-shadow:0 12px 28px #172a4412}
+.sb-device-window{position:relative;overflow:hidden;width:100%;background:white}
+.sb-figma-product #soft-bank-renewal img.sb-device-pixels{position:absolute!important;max-width:none!important;max-height:none!important;object-fit:fill!important;display:block;transform:none!important;animation:none!important;margin:0!important;border:0!important;border-radius:0!important}
+.sb-device-chin{height:calc(var(--device-unit)*28);background:linear-gradient(#edf0f4,#c4c9d1);border-radius:0 0 calc(var(--device-unit)*14) calc(var(--device-unit)*14)}
+.sb-device-neck{width:16%;height:calc(var(--device-unit)*65);margin:auto;background:linear-gradient(#8a939f,#e1e5ec);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.sb-device-foot{width:36%;height:calc(var(--device-unit)*12);margin:auto;border-radius:50%;background:linear-gradient(#f2f4f7,#a1a9b5);box-shadow:0 8px 18px #172a4420}
+.sb-device-phone{position:absolute;z-index:2;padding:calc(var(--device-unit)*18) calc(var(--device-unit)*12);background:#242933;border:1px solid #737b87;border-radius:calc(var(--device-unit)*25);box-shadow:0 12px 28px #172a4426}
+.sb-device-phone .sb-device-window{border-radius:calc(var(--device-unit)*12)}
+/* PMS feature descriptions: hanging checkmarks and room before the next diagram. */
+.sb-page-product-pms #soft-bank-renewal .pms_ftrs .cont_li dd>p{position:relative;padding-left:26px;text-align:left}
+.sb-page-product-pms #soft-bank-renewal .pms_ftrs .cont_li dd>p::before{content:'✓';position:absolute;left:0;top:0;color:#2874ed;font-weight:800}
+.sb-page-product-pms #soft-bank-renewal .pms_ftrs{padding-bottom:clamp(64px,7vw,112px)}
+/* Natural heading wrapping and readable feature checklists. */
+#soft-bank-renewal .sb-content .sb-natural-title{white-space:normal!important;word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
+#soft-bank-renewal .sb-content .sb-check-item{list-style:none!important}
+#soft-bank-renewal .sb-content .sb-check-item::before{content:'✓';display:inline-block;margin-right:.6em;color:#2874ed;font-weight:800}
+.sb-pms-workflow-3d{margin:40px auto;width:100%;max-width:1400px}
+.sb-pms-workflow-3d>img{display:block;width:100%;height:auto}
+.sb-pms-workflow-3d>figcaption{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:24px}
+.sb-pms-workflow-3d section{padding:0!important;text-align:left}
+.sb-pms-workflow-3d h4{font-size:20px!important;line-height:1.45}
+.sb-page-product-pms #soft-bank-renewal .sb-workflow-heading{display:flex;align-items:center;gap:8px;text-align:left}
+.sb-page-product-pms #soft-bank-renewal .sb-workflow-heading .sb-workflow-number{flex:0 0 32px;margin:0}
+.sb-page-product-pms #soft-bank-renewal .sb-workflow-heading h4{margin:0!important;padding:0;text-align:left}
+.sb-pms-workflow-3d ul{padding:0!important;margin:16px 0!important}
+.sb-pms-workflow-3d li{margin:8px 0;list-style:none}
+.sb-workflow-number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#197ce3;color:white;font-weight:700}
+@media(max-width:1100px){.sb-pms-workflow-3d>figcaption{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+@media(max-width:600px){.sb-pms-workflow-3d>figcaption{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+.sb-figma-product #soft-bank-renewal .sb-pms-screen-mockup .sb-laptop-base{width:100%!important;left:0!important;right:0!important;margin-left:0!important;transform:none!important}
+/* Smart A10 solution banners: four on wide screens, three on compact desktops. */
+:is(.sb-page-product-wehago-smart_a10,.sb-page-product-wehago-cooperation,.sb-page-product-wehago-extraservice) #soft-bank-renewal .sb-content .wehago_02>ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(.sb-page-product-wehago-smart_a10,.sb-page-product-wehago-cooperation,.sb-page-product-wehago-extraservice) #soft-bank-renewal .sb-content .wehago_02>ul>.contBox{min-width:0}
+@media(max-width:1199px){:is(.sb-page-product-wehago-smart_a10,.sb-page-product-wehago-cooperation,.sb-page-product-wehago-extraservice) #soft-bank-renewal .sb-content .wehago_02>ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){:is(.sb-page-product-wehago-smart_a10,.sb-page-product-wehago-cooperation,.sb-page-product-wehago-extraservice) #soft-bank-renewal .sb-content .wehago_02>ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){:is(.sb-page-product-wehago-smart_a10,.sb-page-product-wehago-cooperation,.sb-page-product-wehago-extraservice) #soft-bank-renewal .sb-content .wehago_02>ul{grid-template-columns:1fr}}
+
+/* Three-card OmniEsol groups share a single desktop row. */
+.sb-page-product-omniesol #soft-bank-renewal .sb-content .omniesol .sb-three-card-row{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+@media(max-width:760px){.sb-page-product-omniesol #soft-bank-renewal .sb-content .omniesol .sb-three-card-row{grid-template-columns:1fr}}
+
+/* Product image viewer uses the browser top layer for accessible focus trapping. */
+body.sb-image-open{overflow:hidden}.sb-image-trigger{cursor:zoom-in}.sb-image-trigger:focus-visible{outline:3px solid #2874ed;outline-offset:5px}.sb-image-dialog{width:max-content;max-width:96vw;max-height:94dvh;padding:50px 18px 14px;border:0;border-radius:16px;background:#fff;overflow:auto}.sb-image-dialog::backdrop{background:#122039c9}.sb-image-dialog>img{display:block;width:auto;height:auto;max-width:calc(96vw - 36px);max-height:calc(94dvh - 110px);object-fit:contain;margin:auto}.sb-image-close{position:absolute;right:16px;top:10px;border:0;border-radius:8px;background:#eef4ff;color:#214d88;padding:8px 14px;cursor:pointer}.sb-image-caption{text-align:center;margin:12px 0 0;font-size:14px;color:#53617a}
+.sb-image-detail-toggle{position:absolute;left:18px;top:10px;border:0;border-radius:8px;background:#2874ed;color:#fff;padding:8px 14px;cursor:pointer}.sb-image-detail-toggle[hidden]{display:none}.sb-image-dialog.sb-image-detail{width:96vw;height:94dvh}.sb-image-dialog.sb-image-detail>img{max-width:none;max-height:none;margin:0}.sb-image-dialog.sb-image-detail .sb-image-caption{position:sticky;left:0}
+.sb-image-tools{position:sticky;top:-40px;left:0;display:flex;justify-content:space-between;gap:12px;background:#fff;z-index:1;margin-top:-40px;margin-bottom:10px;min-height:30px}.sb-image-tools>.sb-image-close,.sb-image-tools>.sb-image-detail-toggle{position:static}.sb-image-tools>.sb-image-close{margin-left:auto}
+.sb-image-dialog.sb-image-detail{cursor:grab;scroll-behavior:auto;overscroll-behavior:contain}.sb-image-dialog.sb-image-detail>img,.sb-image-dialog.sb-image-detail>.sb-image-crop{user-select:none;-webkit-user-drag:none}.sb-image-dialog.sb-image-panning{cursor:grabbing}
+
+/* Shared banner typography: dark copy and blue eyebrow labels. */
+.sb-figma-product #soft-bank-renewal .sb-hero h1,.sb-figma-product #soft-bank-renewal .sb-hero>div>p,.sb-figma-product #soft-bank-renewal .sb-content :is(.sb-contact-banner,.band) :is(h2,h3,p){color:#1d1d1f}
+.sb-figma-product #soft-bank-renewal .sb-hero>div>p:first-of-type{color:#2b61d6}
+
+/* Posters retain readable width and scroll vertically inside the centered dialog. */
+.sb-image-dialog.sb-poster-dialog{box-sizing:border-box;width:1500px;max-width:calc(100vw - 32px);max-height:94dvh;margin:auto;padding:12px 18px 14px;overscroll-behavior:contain}
+.sb-poster-dialog>.sb-image-close{position:sticky;top:0;right:auto;display:block;width:max-content;margin:0 0 12px auto;z-index:1}
+.sb-poster-dialog>img{width:100%;max-width:100%;height:auto;max-height:none}
+
+/* Image viewing actions share a row with the corresponding video link. */
+.sb-product #soft-bank-renewal .sb-content .sb-screen-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin:24px auto;width:100%;grid-column:1/-1}
+.sb-product #soft-bank-renewal .sb-content .sb-screen-actions>:is(a,button){flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;position:relative;width:auto;min-height:50px;margin:0!important;padding:12px 28px;border:0;border-radius:999px;font-size:16px;font-weight:600;line-height:1.5;white-space:normal}
+.sb-product #soft-bank-renewal .sb-screen-actions>.sb-screen-view{background:#4b90e2;color:#fff;cursor:pointer}
+.sb-product #soft-bank-renewal .sb-screen-view:hover{background:#347ed5}
+.sb-product #soft-bank-renewal .sb-screen-view:focus-visible{outline:3px solid #245c9f;outline-offset:3px}
+
+/* Linked services: three solution assets per desktop row. */
+.sb-page-product-wehago-linkedservice #soft-bank-renewal .sb-content .wehago_02>ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sb-page-product-wehago-linkedservice #soft-bank-renewal .sb-content .wehago_02>ul>.contBox{min-width:0}
+@media(max-width:899px){.sb-page-product-wehago-linkedservice #soft-bank-renewal .sb-content .wehago_02>ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.sb-page-product-wehago-linkedservice #soft-bank-renewal .sb-content .wehago_02>ul{grid-template-columns:1fr}}
+
+/* Amaranth 10 footer promotion for IFRS 18. */
+#soft-bank-renewal .sb-amaranth-ifrs-banner{display:flex;align-items:center;justify-content:space-between;gap:40px;width:calc(100% - 32px);max-width:1468px;margin:24px auto 0;padding:44px 50px;border-radius:22px;background:linear-gradient(120deg,#e5efff 0%,#eeebff 65%,#f3eaff 100%);color:#1d1d1f;box-sizing:border-box}
+#soft-bank-renewal .sb-amaranth-ifrs-label{display:inline-block;padding:8px 14px;border-radius:99px;background:#dcefff;color:#2874ed;font-size:14px;font-weight:700}
+#soft-bank-renewal .sb-amaranth-ifrs-banner h2{margin:16px 0 14px;font-size:clamp(24px,2.2vw,32px);line-height:1.4;letter-spacing:-.04em;color:#1d1d1f;word-break:keep-all}
+#soft-bank-renewal .sb-amaranth-ifrs-banner p{margin:0;font-size:16px;line-height:1.8;color:#1d1d1f;word-break:keep-all;overflow-wrap:anywhere}
+#soft-bank-renewal .sb-amaranth-ifrs-link{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:60px;padding:16px 34px;border-radius:99px;background:#4b90e2;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none;transition:background .2s}
+#soft-bank-renewal .sb-amaranth-ifrs-copy,
+#soft-bank-renewal .sb-amaranth-ifrs-banner .sb-amaranth-ifrs-copy :is(h2,p){text-align:left!important}
+#soft-bank-renewal .sb-amaranth-ifrs-link:hover{background:#347ed5}
+#soft-bank-renewal .sb-amaranth-ifrs-link:focus-visible{outline:3px solid #397bea;outline-offset:4px}
+@media(max-width:900px){#soft-bank-renewal .sb-amaranth-ifrs-banner{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 24px}#soft-bank-renewal .sb-amaranth-ifrs-banner br{display:none}}
+@media(max-width:480px){#soft-bank-renewal .sb-amaranth-ifrs-banner{padding:28px 20px}#soft-bank-renewal .sb-amaranth-ifrs-link{width:100%;padding-inline:18px}}
+
+/* PMS feature subtitles: 2px larger than the 16px body copy. */
+.sb-page-product-pms #soft-bank-renewal .pms_ftrs .cont_li dt>p{font-size:21px!important;font-weight:700}
+.sb-page-product-pms #soft-bank-renewal .pms_ftrs .cont_li dt img{width:70%!important;height:auto!important;max-height:none!important;object-fit:contain;margin-inline:auto}
+/* White feature cards keep their Korean text as selectable, crisp page text. */
+.sb-page-product-pms #soft-bank-renewal .sb-pms-feature-chart{margin:32px auto 48px;width:100%;max-width:1400px;position:relative}
+.sb-pms-chart-node{width:166px;height:166px;display:grid;place-items:center;margin:0 auto 58px;border-radius:50%;background:radial-gradient(circle at 35% 20%,#6be8ff,#068ef3 45%,#193ee3);color:#fff;font-size:48px;font-weight:800;box-shadow:inset 0 0 0 6px #6bddff,inset 0 0 22px #0451e2,0 4px 8px #2688df55;position:relative}
+.sb-pms-chart-node:after{content:'';position:absolute;top:100%;left:calc(50% - 4px);height:58px;width:8px;background:#47b5fa}
+.sb-pms-chart-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
+.sb-pms-chart-cards:before{content:'';position:absolute;left:10%;right:10%;top:-24px;height:8px;background:#47b5fa;border-radius:8px}
+.sb-page-product-pms #soft-bank-renewal .sb-pms-chart-card{position:relative;min-width:0;padding:24px 12px 22px!important;border:5px solid #9acfff;border-radius:28px;background:#FFFFFF;box-shadow:0 5px 0 #6ab7f0;align-self:stretch;text-align:left}
+.sb-pms-chart-card:before{content:'';position:absolute;left:calc(50% - 4px);top:-28px;height:28px;width:8px;background:#47b5fa}
+.sb-page-product-pms #soft-bank-renewal .sb-pms-chart-card img{width:96px!important;height:96px!important;max-width:100%!important;object-fit:contain;margin:0 auto 14px!important}
+.sb-page-product-pms #soft-bank-renewal .sb-pms-chart-card h4{font-size:24px!important;font-weight:800;color:#122f78;text-align:center;padding:10px 4px;margin:0 0 14px!important;border-radius:999px;background:#e3f1ff;line-height:1.3}
+.sb-page-product-pms #soft-bank-renewal .sb-pms-chart-card ul{list-style:none;padding:0!important;margin:0!important}
+.sb-pms-chart-card li{font-size:16px;line-height:1.6;color:#183355;padding-left:14px;margin:6px 0;position:relative;word-break:keep-all}
+.sb-pms-chart-card li:before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:#208ef6}
+@media(max-width:1100px){.sb-pms-chart-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.sb-pms-chart-cards:before,.sb-pms-chart-card:before,.sb-pms-chart-node:after{display:none}.sb-pms-chart-node{margin-bottom:28px}}
+@media(max-width:600px){.sb-pms-chart-cards{grid-template-columns:1fr}.sb-pms-chart-node{width:130px;height:130px;font-size:38px}.sb-page-product-pms #soft-bank-renewal .sb-pms-chart-card{padding:20px!important}}
+
+/* Keep each screen and its explanation together, alternating only mockup rows. */
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature{--sb-screen-height:516px;--sb-flat-screen-height:432px;--sb-laptop-screen-height:456px;display:grid!important;grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr)!important;flex-direction:initial!important;align-items:center!important;gap:clamp(28px,4vw,64px)!important;padding:48px 0!important;min-height:0!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature[data-screen-layout=visual-left]{grid-template-columns:minmax(0,1.44fr) minmax(0,.56fr)!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature>.sb-feature-copy{grid-column:1;grid-row:1;order:initial!important;text-align:left!important;min-width:0;width:100%!important;max-width:none!important;margin:0!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature>.sb-feature-visual{grid-column:2;grid-row:1;order:initial!important;min-width:0;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important;position:relative;inset:auto;transform:none}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature[data-screen-layout=visual-left]>.sb-feature-copy{grid-column:2}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature[data-screen-layout=visual-left]>.sb-feature-visual{grid-column:1}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.sb-feature-copy :is(h2,h3,h4,h5,b,strong,p,.sec-label){text-align:left!important;max-width:100%;margin-inline:0!important}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.sb-feature-copy :is(h2,h3,h4,h5,.txt>strong){font-size:clamp(24px,2.2vw,32px);line-height:1.4;text-wrap:pretty}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.sb-feature-copy p{margin:10px 0;word-break:keep-all;overflow-wrap:anywhere}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual :is(.sb-faithful-reference,.sb-frontal-monitor,.sb-laptop-mockup,.sb-device-scene){width:100%;max-width:100%;margin:0 auto}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual .sb-frontal-monitor{width:min(100%,calc(var(--sb-screen-ratio,1.6) * var(--sb-flat-screen-height) + 26px))}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual .sb-faithful-reference{width:min(100%,calc(var(--sb-screen-ratio,1.5) * var(--sb-screen-height)))}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual .sb-laptop-mockup{width:min(100%,calc(var(--sb-screen-ratio,1.6) * var(--sb-laptop-screen-height) + 24px))}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual img.sb-frontal-screen,
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-pms-screen-picture img{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;margin:0!important}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-copy .sb-screen-actions{justify-content:flex-start;margin:24px 0 0;gap:10px}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-copy .sb-screen-actions>:is(a,button){min-height:44px!important;font-size:14px;padding:11px 20px!important}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.omni-dual-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sec-text .chips{justify-content:flex-start}
+@media(max-width:760px){
+ .sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature[data-screen-layout]{--sb-screen-height:408px;--sb-flat-screen-height:408px;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:28px 0!important}
+ .sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature[data-screen-layout]>.sb-feature-copy{grid-column:1;grid-row:1}
+ .sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature[data-screen-layout]>.sb-feature-visual{grid-column:1;grid-row:2}
+ .sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.sb-feature-copy :is(h2,h3,h4,h5,.txt>strong){font-size:24px}
+ .sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.sb-feature-copy p{margin:8px 0;line-height:1.6!important}
+ .sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.sb-feature-copy>b{margin-bottom:12px}
+ .sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual .sb-frontal-monitor{width:min(100%,calc(var(--sb-screen-ratio,1.6) * var(--sb-flat-screen-height) + 12px))}
+ .sb-figma-product #soft-bank-renewal .sb-zigzag-feature>.omni-dual-visual{grid-template-columns:1fr}
+}
+
+/* Screen-only previews: enlarge by 20% within the available responsive column. */
+.sb-figma-product #soft-bank-renewal .sb-content .sb-unframed-screen{display:block;width:100%;max-width:1209.6px;margin:24px auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none}
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual .sb-unframed-screen{width:min(100%,calc((var(--sb-preview-ratio,1.6) * var(--sb-preview-height,516px) + var(--sb-preview-padding,0px)) * 1.2));max-width:100%;margin:0 auto}
+.sb-unframed-screen>.sb-screen-zoom{display:block;width:100%}
+.sb-figma-product #soft-bank-renewal .sb-content img.sb-flat-screen{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;margin:0!important;border:0!important;border-radius:0!important;filter:none;transform:none!important;animation:none!important}
+.sb-screen-window{position:relative;display:block;width:100%;overflow:hidden;background:#fff;isolation:isolate}
+.sb-screen-window img.sb-screen-pixels{position:absolute!important;display:block;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:none!important;margin:0!important;border:0!important;border-radius:0!important}
+.sb-image-dialog>img[hidden],.sb-image-dialog>.sb-image-crop[hidden]{display:none!important}
+.sb-image-crop{width:min(calc(96vw - 36px),calc((94dvh - 110px) * var(--sb-crop-ratio)));margin:auto}
+@media(max-width:760px){.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual .sb-unframed-screen{--sb-preview-height:408px;--sb-preview-padding:0px;width:100%}}
+
+/* Two authentic screens for the combined fax/SMS feature; each opens independently. */
+.sb-figma-product #soft-bank-renewal .sb-content .sb-native-screen-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.sb-native-screen-label{display:block;margin-top:8px;color:#58677b;font-size:14px;text-align:left}
+@media(max-width:760px){.sb-figma-product #soft-bank-renewal .sb-content .sb-native-screen-pair{grid-template-columns:minmax(0,1fr)}}
+
+/* Audited screenshots must be readable inline, without a height-derived width cap. */
+.sb-figma-product #soft-bank-renewal .sb-content .sb-clarity-restored,
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature:has(.sb-clarity-restored){opacity:1!important;transform:none!important}
+.sb-figma-product #soft-bank-renewal .sb-content figure.sb-clarity-restored,
+.sb-figma-product #soft-bank-renewal .sb-zigzag-feature .sb-feature-visual figure.sb-clarity-restored{width:100%;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-native-screen-pair.sb-clarity-restored{grid-template-columns:minmax(0,1fr);gap:20px}
+.sb-inline-screen-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sb-inline-screen-tabs button{border:0;border-radius:6px;background:#eef4ff;color:#2855a9;font-size:15px;padding:9px 15px;cursor:pointer}
+.sb-inline-screen-tabs button[aria-selected=true]{background:#2967d5;color:#fff}
+.sb-inline-screen-tabs button:focus-visible{outline:3px solid #90b8ff;outline-offset:3px}
+.sb-inline-screen-view[hidden]{display:none!important}
+.sb-inline-screen-window{position:relative;display:block;width:100%;overflow:hidden}
+.sb-figma-product #soft-bank-renewal .sb-content img.sb-inline-screen-image{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill;border:0!important;border-radius:0!important;transform:none!important;opacity:1!important;animation:none!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature:has(.sb-clarity-restored){grid-template-columns:minmax(220px,.46fr) minmax(0,1.54fr)!important;gap:clamp(24px,3vw,44px)!important}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature[data-screen-layout=visual-left]:has(.sb-clarity-restored){grid-template-columns:minmax(0,1.54fr) minmax(220px,.46fr)!important}
+@media(max-width:760px){
+ .sb-figma-product #soft-bank-renewal .sb-content .sb-zigzag-feature[data-screen-layout]:has(.sb-clarity-restored){grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+}
+
+/* October client revisions: readable product tabs and native proposal content. */
+.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a{font-size:16px;gap:8px;padding-inline:8px}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-feature-keywords{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;list-style:none;padding:0;margin:22px 0}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-feature-keywords li{margin:0;padding:6px 10px;border-radius:6px;background:#1746b4;color:#fff;font-size:14px!important;line-height:1.5!important;word-break:keep-all}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-text-overview{display:block;text-align:center;padding:30px 20px}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-text-overview .txt{width:100%;max-width:1050px;margin:auto}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-directory{display:block;width:100%;padding:72px 0 24px;text-align:left}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-directory>h2{text-align:center;font-size:34px;margin:0 0 40px}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group{padding:0;margin:0 0 30px;border:0;border-radius:16px;overflow:hidden;background:#f4f4f4;box-shadow:none}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group>h3{text-align:left!important;margin:0;padding:16px 26px;background:#292929;color:#fff;font-size:18px;line-height:1.5;font-weight:700;border:0}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group>ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;list-style:none;padding:24px 26px;margin:0}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group li{display:flex;align-items:center;gap:10px;min-width:0;margin:0;padding:0;color:#222;font-size:16px!important;line-height:1.5!important;font-weight:600;word-break:keep-all}
+.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group li img{display:block;flex:0 0 28px;width:28px!important;height:28px!important;max-height:28px!important;object-fit:contain;margin:0!important;border:0;background:transparent;animation:none!important;cursor:default}
+@media(max-width:1000px){.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group>ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sb-figma-product #soft-bank-renewal .sb-hero .sb-hero-products a{font-size:14px}.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-directory{padding-top:48px}.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-directory>h2{font-size:28px}}
+@media(max-width:600px){.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:22px 18px}.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group>h3{padding:14px 18px}.sb-figma-product #soft-bank-renewal .sb-content .sb-wehago-service-group li{font-size:14px!important;gap:8px}}
