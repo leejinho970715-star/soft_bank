@@ -136,7 +136,7 @@
     "preview": "purchase/inquiry.html",
     "title": "제품/서비스 구매상담",
     "group": "구입문의",
-    "textHash": "583d004af061eb5c4f58a96e8f91691db52afbce33e54e53a3ae796293a24182",
+    "textHash": "9a47183359aaf60f0fc32d1c92cc466cacf091b19f035ed21cdf9092ce2f06cb",
     "textIdentical": true,
     "images": 0,
     "forms": [
@@ -159,6 +159,7 @@
           "phone",
           "email",
           "email",
+          "note4",
           "note4",
           "note4",
           "note4",

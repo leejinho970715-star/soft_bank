@@ -501,9 +501,10 @@
 })();
 
 // Display the captured original legal documents in full.
+const legalBase = document.currentScript?.src || location.href;
 for (const [key, id] of [['privacy', 'privacy-modal'], ['terms', 'terms-modal']]) {
   const panel = document.querySelector('#' + id + ' .legal-scroll');
   if (!panel) continue;
   panel.textContent = '문서를 불러오는 중입니다.';
-  fetch(new URL('renewal/' + key + '.html', document.currentScript?.src || location.href)).then(r => { if (!r.ok) throw new Error('Document unavailable'); return r.text(); }).then(html => { panel.innerHTML = html; }).catch(() => { panel.textContent = '문서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; });
+  fetch(new URL('renewal/' + key + '.html', legalBase)).then(r => { if (!r.ok) throw new Error('Document unavailable'); return r.text(); }).then(html => { panel.innerHTML = html; panel.querySelectorAll('img[src^="/assets/"]').forEach(img => { img.src = new URL(img.getAttribute('src').slice(1), legalBase); }); }).catch(() => { panel.textContent = '문서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; });
 }
