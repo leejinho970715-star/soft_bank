@@ -1,0 +1,76 @@
+name: Deploy to Gabia
+
+# Uploads the site to Gabia web hosting over FTP.
+# It does nothing until the three GABIA_FTP_* secrets and the GABIA_FTP_SERVER_DIR variable
+# are registered under Settings > Secrets and variables > Actions. See README "가비아 배포".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "미리보기만 (서버에 올리지 않고 올릴 파일 목록만 확인)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: gabia-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      FTP_SERVER: ${{ secrets.GABIA_FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.GABIA_FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.GABIA_FTP_PASSWORD }}
+      FTP_SERVER_DIR: ${{ vars.GABIA_FTP_SERVER_DIR }}
+    steps:
+      - name: Check Gabia settings
+        id: config
+        run: |
+          missing=""
+          [ -n "$FTP_SERVER" ] || missing="$missing GABIA_FTP_SERVER(secret)"
+          [ -n "$FTP_USERNAME" ] || missing="$missing GABIA_FTP_USERNAME(secret)"
+          [ -n "$FTP_PASSWORD" ] || missing="$missing GABIA_FTP_PASSWORD(secret)"
+          [ -n "$FTP_SERVER_DIR" ] || missing="$missing GABIA_FTP_SERVER_DIR(variable)"
+          if [ -n "$missing" ]; then
+            echo "::notice::가비아 배포를 건너뜁니다. 등록되지 않은 설정:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$FTP_SERVER_DIR" in
+            */) ;;
+            *) echo "::error::GABIA_FTP_SERVER_DIR 값은 / 로 끝나야 합니다. 예: /www/"; exit 1 ;;
+          esac
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.ready == 'true'
+        with:
+          node-version: 20
+
+      - name: Prepare upload folder
+        if: steps.config.outputs.ready == 'true'
+        run: node tools/build-gabia.mjs
+
+      - name: Upload to Gabia
+        if: steps.config.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.GABIA_FTP_SERVER }}
+          username: ${{ secrets.GABIA_FTP_USERNAME }}
+          password: ${{ secrets.GABIA_FTP_PASSWORD }}
+          protocol: ${{ vars.GABIA_FTP_PROTOCOL || 'ftp' }}
+          port: ${{ vars.GABIA_FTP_PORT || '21' }}
+          local-dir: ./gabia/
+          server-dir: ${{ vars.GABIA_FTP_SERVER_DIR }}
+          dry-run: ${{ inputs.dry_run || false }}

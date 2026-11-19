@@ -1,7 +1,8 @@
 {
   "scripts": {
     "build": "node tools/build-subpages.mjs && node tools/build-ifrs18.mjs && node tools/build-board-details.mjs && node tools/build-news.mjs && node tools/same-tab-links.mjs && node tools/connect-axdx-checklist.mjs && node tools/sync-footer-brand.mjs && node tools/apply-point-colors.mjs && node tools/build-flat-service-icons.mjs && node tools/build-home-device-mockups.mjs && node tools/apply-october-revisions.mjs && node tools/relative-links.mjs && node tools/build-vercel.mjs",
-    "dev": "node tools/serve.mjs"
+    "dev": "node tools/serve.mjs",
+    "build:gabia": "node tools/build-gabia.mjs"
   },
   "devDependencies": {
     "cheerio": "^1.2.0"
