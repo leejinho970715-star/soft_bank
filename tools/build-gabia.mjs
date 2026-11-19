@@ -59,7 +59,8 @@ while (queue.length) {
   const text = await fs.readFile(file, 'utf8');
   for (const [raw, strict] of references(file, text)) {
     if (!raw || external.test(raw) || !/[./]/.test(raw)) continue;
-    const reference = decodeURI(raw.split(/[?#]/)[0]);
+    let reference = raw.split(/[?#]/)[0];
+    try { reference = decodeURI(reference); } catch { /* not a URL-encoded path; use it as written */ }
     if (!reference || reference.startsWith('/')) continue;
     // Script paths are resolved against the page at runtime; the scripts only name site-root paths.
     const base = file.endsWith('.js') ? '.' : path.posix.dirname(file);
