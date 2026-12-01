@@ -5,9 +5,9 @@ import path from 'node:path';
 // that holds only the files the published pages actually reference, not the whole assets/ tree.
 const output = 'gabia';
 const siteRoots = ['assets/', 'renewal/', 'subpages/'];
-const rootFiles = new Set(['index.html', 'styles.css', 'app.js', 'intro.js']);
+const rootFiles = new Set(['index.html', 'styles.css', 'app.js', 'intro.js', 'robots.txt', 'sitemap.xml', 'site.webmanifest']);
 // Referenced by absolute URL (share previews) or fetched at runtime, so no page links to them.
-const always = ['index.html', 'assets/og-image.jpg', 'assets/favicon.ico', 'renewal/privacy.html', 'renewal/terms.html'];
+const always = ['index.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-image.jpg', 'assets/logo.png', 'assets/favicon.ico', 'renewal/privacy.html', 'renewal/terms.html'];
 const textTypes = new Set(['.html', '.css', '.js', '.svg']);
 const external = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
 
