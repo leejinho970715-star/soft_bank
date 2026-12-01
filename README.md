@@ -38,6 +38,30 @@
 - 로그인, 문의 접수, 게시판 검색, 카드뉴스 신청은 정적 파일만으로는 동작하지 않습니다. `renewal/ASP-INTEGRATION.md`를 참고하세요.
 - SFTP만 허용하는 상품에서는 이 워크플로를 그대로 쓸 수 없습니다.
 
+## 검색 최적화(SEO)
+
+운영 사이트(www.duzon119.co.kr)의 검색 요소를 새 디자인의 모든 페이지에 옮겨 두었습니다. `npm run build`의 `tools/apply-seo.mjs` 단계가 `reference/`에 수집된 운영 페이지의 값을 읽어 각 페이지 `<head>`의 `<!--seo:start-->` ~ `<!--seo:end-->` 구간을 다시 씁니다. 이 구간은 직접 고치지 말고 아래 위치에서 바꿉니다.
+
+| 바꿀 것 | 위치 |
+| --- | --- |
+| 사이트 주소(canonical, 공유 미리보기, sitemap 기준) | `tools/site-map.mjs`의 `origin` |
+| 옛 주소와 새 페이지의 대응 | `tools/site-map.mjs` |
+| 구글 애널리틱스·태그 매니저 ID | `assets/analytics.js` (운영 도메인에서만 동작) |
+| 페이지별 제목·설명·키워드·구조화 데이터 | `reference/home.html`, `reference/pages/`의 수집본 |
+| 앱 이름·아이콘 | `site.webmanifest` |
+
+`robots.txt`와 `sitemap.xml`도 같은 단계에서 만들어집니다. 회원 페이지와 미리보기 목차(`subpages/index.html`)는 sitemap에서 제외합니다. 키워드는 페이지당 5개까지만 옮깁니다.
+
+### 기존 주소 연결(301)
+
+새 페이지 주소는 `/subpages/....html`이라 검색 결과와 즐겨찾기에 남아 있는 기존 `.asp` 주소가 끊깁니다. `tools/build-redirects.mjs`가 `redirects/`에 연결 규칙을 만들어 두지만 **자동으로 배포되지는 않습니다.** 사이트를 교체할 때 서버 종류에 맞는 것을 웹 루트에 직접 올립니다.
+
+- 윈도우 호스팅(IIS): `redirects/iis/` 안의 `.asp` 파일을 같은 경로로 올립니다. 기존 `Index.asp`는 지워서 `index.html`이 첫 화면이 되게 합니다.
+- 리눅스 호스팅(Apache): `redirects/apache/.htaccess`를 웹 루트에 올립니다.
+- 전체 대응표는 `redirects/redirect-map.csv`에 있습니다.
+
+규칙은 사이트가 도메인 최상위에 올라간다는 전제로 만들어졌고, 실제 서버에서는 아직 시험하지 못했습니다. 올린 뒤 기존 주소 몇 개를 열어 새 페이지로 넘어가는지 확인하고, 네이버 서치어드바이저와 구글 서치 콘솔에 새 `sitemap.xml`을 다시 제출하세요.
+
 ## 로컬 확인
 
 브라우저에서 `index.html`을 열어 기본 페이지를 확인할 수 있습니다.
