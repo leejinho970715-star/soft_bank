@@ -392,3 +392,14 @@ html body #soft-bank-renewal .site-header .gnb-erp>.gnb-link,html body #soft-ban
 html body .site-header .header-actions .pill{white-space:nowrap}
 @media (min-width:1101px) and (max-width:1199px){html body .site-header .gnb{gap:10px!important}html body .site-header .gnb>.gnb-item>.gnb-link,html body .site-header .gnb>.gnb-item>a{font-size:14px!important}html body .site-header .brand{width:226px!important}html body .site-header .brand img:first-child{width:96px!important}html body .site-header .brand img:last-child{width:130px!important}}
 @media (min-width:1200px) and (max-width:1365px){html body .site-header .gnb{gap:14px!important}html body .site-header .gnb>.gnb-item>.gnb-link,html body .site-header .gnb>.gnb-item>a{font-size:15px!important}}
+
+/* Center tablet and desktop content without changing mobile spacing. */
+@media (min-width: 768px) {
+  .site-header, .section, .hero-copy, footer {
+    padding-inline: max(10%, (100% - 1600px) / 2);
+  }
+}
+@media (min-width: 1101px) and (max-width: 1500px) {
+  .support-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3%; }
+  .gnb { gap: 16px; }
+}
