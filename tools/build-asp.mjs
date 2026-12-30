@@ -19,6 +19,9 @@ import {load} from 'cheerio';
 //  2-check/   three pages under *_new.asp names, to look at on the server before anything is overwritten
 //  3-pages/   product, company, enquiry and government-support pages under their .asp addresses
 //  4-main/    index.asp
+// --home=<path to the original index.asp> keeps that file's server code, so the new home page shows the
+// latest notices and the popups registered in the admin page. The code itself is not stored in this repository.
+const homeSource = process.argv.find(arg => arg.startsWith('--home='))?.slice(7);
 const upload = process.argv.includes('--upload');
 const out = upload ? 'dist/upload' : 'dist/asp';
 const common = upload ? `${out}/1-common` : `${out}/site`;
@@ -36,6 +39,19 @@ const isStatic = page => /^subpages\/(product|company)\//.test(page) || ['subpag
 const checkPages = new Set(['index.html', 'subpages/product/pms.html', 'subpages/purchase/inquiry.html']);
 const aspHead = '<%@ Language="VBScript" CodePage="65001" %><% Response.Charset = "utf-8" %>';
 const fileFor = address => address.split('?')[0].replace(/^\//, '');
+
+// Puts the original home page's server code (includes, queries, output functions) around the new markup.
+function withServerCode(html) {
+  const source = readFileSync(homeSource, 'utf8');
+  const code = source.slice(0, source.search(/<!DOCTYPE html>/i)).trimEnd();
+  for (const part of ['_lib/common.asp', 'PopStr', 'BoardRec1', 'Function PT_BBsTopType1']) if (!code.includes(part)) throw new Error(`${homeSource}: ${part} not found before the page markup`);
+  if (!code.endsWith('%>')) throw new Error(`${homeSource}: the server code before the page markup is not closed`);
+  const parts = readFileSync('tools/home-server-parts.html', 'utf8');
+  const part = name => parts.split(`<!--${name}:start-->`)[1].split(`<!--${name}:end-->`)[0].trim();
+  const news = '<script src="/assets/news-data.js"></script>';
+  if (html.split(news).length !== 2 || html.split('</body>').length !== 2) throw new Error('index.html: place for the server parts not found');
+  return code + '\n' + html.replace(news, () => news + '\n' + part('news')).replace('</body>', () => part('popup') + '\n</body>');
+}
 
 async function walk(dir) {
   const files = [];
@@ -117,6 +133,7 @@ function restoreHandlers($, page) {
   return restored + scripts.length;
 }
 
+if (upload && !homeSource) console.warn('No --home given: index.asp will show the saved notices and no admin popups.');
 await fs.rm(out, {recursive: true, force: true});
 const pages = ['index.html', ...(await walk('subpages')).filter(f => f.endsWith('.html') && f !== 'subpages/index.html')].filter(page => !upload || page === 'index.html' || isStatic(page));
 const report = {site: [], templates: [], restored: {}};
@@ -149,7 +166,7 @@ for (const page of pages) {
   if (upload) {
     if (html.includes('<%')) throw new Error(`${page} contains <%, which the server would run as ASP`);
     const name = fileFor(address) || 'index.asp';
-    const write = async (file, text) => { await fs.mkdir(path.dirname(file), {recursive: true}); await fs.writeFile(file, aspHead + text); };
+    const write = async (file, text) => { await fs.mkdir(path.dirname(file), {recursive: true}); await fs.writeFile(file, page === 'index.html' && homeSource ? withServerCode(text) : aspHead + text); };
     await write(`${out}/${page === 'index.html' ? '4-main' : '3-pages'}/${name}`, html);
     if (checkCopy) {
       checkCopy('meta[name="robots"]').remove();
