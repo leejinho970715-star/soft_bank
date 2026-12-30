@@ -1,16 +1,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {pages, posts, aliases} from './site-map.mjs';
+import {pages as allPages, posts as allPosts, aliases, staysOnServer} from './site-map.mjs';
 
 // The static site lives at new addresses (/subpages/...html) while search engines and bookmarks
 // still hold the Classic ASP ones (/product/...asp, /customer/notice.asp?mode=view&idx=...).
 // This writes permanent-redirect rules for both kinds of hosting into redirects/. Nothing in
 // there is deployed automatically: pick the set that matches the server (see README).
+// Addresses that stay on the ASP server get no rule: a stub would replace a working board or login.
+const pages = allPages.filter(entry => !staysOnServer(entry.oldPath));
+const posts = allPosts.filter(post => !staysOnServer(post.oldPath));
 const output = 'redirects';
 const target = page => '/' + page;
 const postsByList = new Map();
 for (const post of posts) postsByList.set(post.oldPath, [...(postsByList.get(post.oldPath) ?? []), post]);
-const fixed = new Map([...pages.map(entry => [entry.oldPath, entry.page]), ...[...aliases].filter(([oldPath]) => oldPath.endsWith('.asp'))]);
+const fixed = new Map([...pages.map(entry => [entry.oldPath, entry.page]), ...[...aliases].filter(([oldPath]) => oldPath.endsWith('.asp') && !staysOnServer(oldPath))]);
 
 await fs.rm(output, {recursive: true, force: true});
 

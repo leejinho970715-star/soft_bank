@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  if(document.body.classList.contains('sb-page-product-nonprofit-intro')){
   const requested=new URLSearchParams(location.search).get('tab');
-  const selected=['groupware','accounting','hr','docs'].includes(requested)?requested:'overview';
+  const selected=['budget','groupware','accounting','hr','docs'].includes(requested)?requested:'overview';
   document.querySelectorAll('[data-np-page]').forEach(panel=>{panel.hidden=panel.dataset.npPage!==selected;});
   document.querySelectorAll('.sb-product-tabs a').forEach(link=>{
    const tab=new URL(link.href).searchParams.get('tab')||'overview';
@@ -95,9 +95,11 @@ function enhanceInquiryForms(){
    let selected=radios.find(radio=>radio.checked)||null;
    const update=()=>{
     [date,time].forEach(field=>{
-     field.closest('tr').style.display=selected?'':'none';
+     const row=field.closest('tr');
+     row.style.display=selected?'':'none';
+     row.querySelector('th')?.classList.toggle('sb-required-label',!!selected);
      field.required=!!selected;
-     field.disabled=!selected;
+     field.classList.toggle('reqField',!!selected);
      if(!selected){field.value='';field.setCustomValidity('');}
     });
    };
@@ -109,7 +111,8 @@ function enhanceInquiryForms(){
     const day=date.value?new Date(`${date.value}T12:00:00`).getDay():-1;
     date.setCustomValidity(day===0||day===6?'미팅 날짜는 평일(월~금)을 선택해 주세요.':'');
    });
-   date.addEventListener('change',()=>{if(!date.validity.valid)date.reportValidity();});
+   date.addEventListener('change',()=>{if(!form.noValidate&&!date.validity.valid)date.reportValidity();});
+   form.addEventListener('reset',()=>{selected=null;setTimeout(update,0);});
    update();
   }
   // Native file inputs show the selected filename and retain keyboard support.

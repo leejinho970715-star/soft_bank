@@ -1,4 +1,4 @@
-@import url('v2.css');
+@import url('v2.css?v=20261229-9');
 /* Load after legacy styles. All rules are scoped; no framework or dependency. */
 .sb-renewal{--sb-blue:#386bdf;--sb-sky:#77d6f4;--sb-ink:#192941;--sb-line:#d7e2ef;margin:0;color:var(--sb-ink);background:#fff;font-family:Pretendard,Arial,sans-serif;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
 .sb-renewal *{box-sizing:border-box;min-width:0}
@@ -13,7 +13,7 @@
 .sb-preview a{margin-left:16px;text-decoration:underline}
 .sb-hero{background:radial-gradient(ellipse at 82% 5%,#c3eafd 0,transparent 55%),linear-gradient(120deg,#f5fbff,#eaf2ff);border-top:1px solid #dceaff;border-bottom:1px solid #e1eafa}
 .sb-hero>div{max-width:1320px;padding:76px 32px 44px;margin:auto}
-.sb-hero p{color:#426bd4;margin:0 0 14px;font-size:15px}
+.sb-hero p{color:#315dd0;margin:0 0 14px;font-size:15px}
 .sb-hero h1{font-size:clamp(30px,4vw,54px);line-height:1.3;letter-spacing:-.055em;margin:0 0 40px;font-weight:750}
 .sb-hero nav{display:flex;flex-wrap:wrap;gap:10px}
 .sb-hero nav a{background:#ffffffc9;border:1px solid #d3e0f5;border-radius:30px;padding:9px 19px;font-size:14px}
@@ -60,8 +60,8 @@
 .sb-content .paging_all .num{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 .sb-content .paging_all .pg_page,.sb-content .paging_all .pg_current{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 14px;border:1px solid var(--sb-line);border-radius:50%;background:#fff;color:var(--sb-ink);font-size:15px;line-height:1;font-weight:500;transition:background .2s,color .2s,border-color .2s}
 .sb-content .paging_all .btns{border-radius:999px;padding-inline:18px}
-.sb-content .paging_all .pg_current{background:var(--blue,#4b90e2);border-color:var(--blue,#4b90e2);color:#fff;font-weight:700}
-.sb-content .paging_all a:hover{background:#edf6ff;border-color:var(--blue,#4b90e2);color:var(--blue,#4b90e2)}
+.sb-content .paging_all .pg_current{background:var(--blue,#2375d8);border-color:var(--blue,#2375d8);color:#fff;font-weight:700}
+.sb-content .paging_all a:hover{background:#edf6ff;border-color:var(--blue,#2375d8);color:var(--deep,#2b61d6)}
 .sb-content .sound_only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:480px){.sb-content .paging_all .num{gap:6px}.sb-content .paging_all .pg_page,.sb-content .paging_all .pg_current{min-width:40px;min-height:40px;padding:8px 10px;font-size:14px}.sb-content .paging_all .btns{padding-inline:12px}}
 .sb-content iframe{width:100%;max-width:100%;aspect-ratio:16/9;height:auto;border:0}
@@ -69,7 +69,7 @@
 .sb-footer{padding:48px max(24px,calc((100vw - 1256px)/2));border-top:1px solid #e2eaf3;background:#f7fafe;font-size:13px;color:#69768a}
 .sb-footer>img{width:200px;margin-bottom:20px}
 .sb-footer a{display:inline-block;margin:14px 24px 0 0}
-.sb-catalog section{margin-bottom:48px}.sb-catalog section>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.sb-catalog section a{position:relative;padding:24px 44px 24px 24px;border:1px solid var(--sb-line);border-radius:18px;transition:border-color .2s,transform .2s}.sb-catalog section a:hover{border-color:var(--sb-blue);transform:translateY(-3px)}.sb-catalog small{display:block;color:#8391a4;font-size:11px;margin-top:8px}.sb-catalog b{position:absolute;right:22px;top:24px;color:var(--sb-blue)}
+.sb-catalog section{margin-bottom:48px}.sb-catalog section>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.sb-catalog section a{position:relative;padding:24px 44px 24px 24px;border:1px solid var(--sb-line);border-radius:18px;transition:border-color .2s,transform .2s}.sb-catalog section a:hover{border-color:var(--sb-blue);transform:translateY(-3px)}.sb-catalog small{display:block;color:#67778d;font-size:11px;margin-top:8px}.sb-catalog b{position:absolute;right:22px;top:24px;color:var(--sb-blue)}
 .sb-preview-dialog{max-width:min(500px,calc(100% - 32px));padding:30px;border:1px solid var(--sb-line);border-radius:20px;color:var(--sb-ink)}.sb-preview-dialog::backdrop{background:#132b4c80}.sb-preview-dialog a{color:var(--sb-blue)}.sb-preview-dialog button{display:block;margin:24px 0 0 auto;padding:8px 20px;cursor:pointer}
 @media(max-width:760px){.sb-header{padding:18px 20px;min-height:76px}.sb-header img{width:155px}.sb-header>a:last-child{font-size:12px}.sb-preview{font-size:11px}.sb-hero>div{padding:44px 20px 30px}.sb-hero h1{margin-bottom:28px}.sb-hero nav{gap:7px}.sb-hero nav a{padding:7px 13px;font-size:12px}.sb-content{padding:36px 20px 60px}.sb-content .about__list>li{grid-template-columns:1fr;gap:24px;padding:22px;margin:28px 0}.sb-content .about__list strong{font-size:23px}.sb-content .about .bgBox{padding:24px;font-size:20px}.sb-content .contWrap .img{padding:12px}.sb-content :is(.board_write,.login,.location,.recruitment,.privacy){padding:16px}.sb-content :is(p,strong) br{display:none}.sb-content .board_write table,.sb-content .board_write tbody,.sb-content .board_write tr,.sb-content .board_write th,.sb-content .board_write td{display:block;width:100%}.sb-content th,.sb-content td{padding:12px 10px}.sb-catalog section>div{grid-template-columns:1fr}.sb-content .sb-table-scroll:not(:has(.board_write)){max-width:100%}.sb-content .sb-table-scroll>table{min-width:520px}.sb-content .board_write .sb-table-scroll>table{min-width:0}}
 @media(prefers-reduced-motion:reduce){.sb-renewal *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -138,7 +138,7 @@
 .sb-postcode-dialog>div{height:min(500px,calc(100dvh - 110px))}
 .sb-content .sb-inquiry-form .board_write{padding:24px}
 .sb-content .sb-inquiry-form th{width:180px;vertical-align:top}
-.sb-content .sb-inquiry-form .sb-required-label::after{content:' *';color:#3564d9}
+.sb-content .sb-inquiry-form .sb-required-label::after{content:'필수';margin-left:4px;color:#c0341d;font-size:13px;font-weight:600}
 .sb-content .sb-inquiry-form td>.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sb-content .sb-inquiry-form .flex.three{flex-wrap:nowrap;max-width:440px}
 .sb-content .sb-inquiry-form .flex.three input{width:0;flex:1;min-width:0}
@@ -158,6 +158,26 @@
 .sb-content .sb-inquiry-form .clauseArea>.scroll{max-height:280px;overflow-y:auto;border:1px solid #dce5ef;border-radius:12px;padding:20px;overscroll-behavior:contain}
 .sb-content .sb-inquiry-form .clauseArea .privacy{padding:0;border:0;border-radius:0}
 .sb-content .sb-inquiry-form .clauseArea .privacy :is(h2,h3,h4){font-size:18px}
+.sb-content .disNone,.sb-content iframe[hidden]{display:none}
+#soft-bank-renewal .sb-inquiry-form [aria-invalid=true]{border-color:#c0341d}
+.sb-content .sb-inquiry-form input[type=checkbox][aria-invalid=true]:not(:focus-visible){outline:2px solid #c0341d;outline-offset:2px}
+.sb-content .sb-inquiry-form .sb-field-error{display:block;margin-top:6px;color:#b32d18;font-size:14px;font-weight:600;line-height:1.5}
+.sb-content .sb-inquiry-form .board_btn{margin-top:28px;text-align:center}
+/* 신청·로그인 버튼 공통 모양: 주 버튼 sb-main-btn, 이전 단계 같은 보조 버튼 sb-sub-btn */
+#soft-bank-renewal :is(.sb-main-btn,.sb-sub-btn){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:220px;min-height:54px;padding:11px 28px;border:1px solid #2b61d6;border-radius:27px;background:#2b61d6;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+#soft-bank-renewal .sb-main-btn:hover{border-color:#1f4fb8;background:#1f4fb8}
+#soft-bank-renewal .sb-main-btn:disabled{opacity:.6;cursor:wait}
+#soft-bank-renewal input.sb-main-btn:focus-visible{outline:3px solid #315ee7;outline-offset:5px}
+#soft-bank-renewal .sb-sub-btn{border-color:#d6e2ef;background:#fff;color:#27374f}
+#soft-bank-renewal .sb-sub-btn:hover{border-color:#c2d3e8;background:#f5f8fd}
+.sb-content .sb-inquiry-form .sb-submit-status{margin:14px 0 0;color:#27374f;font-size:15px;font-weight:600;text-align:center}
+.sb-content .sb-inquiry-form .sb-submit-status:empty{display:none}
+.sb-content .sb-support-redirect{margin:0 0 36px;text-align:center}
+.sb-content .sb-support-redirect>p{margin:0;color:#55667c;text-wrap:balance}
+.sb-content .sb-support-redirect strong{display:block;margin-bottom:6px;color:var(--sb-ink);font-size:22px;font-weight:700;letter-spacing:-.025em}
+.sb-content .sb-support-redirect svg{width:18px;height:18px;margin:-3px 6px 0 0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.sb-renewal .sb-content .sb-support-redirect button{display:inline;min-height:0;margin:0;padding:0;border:0;border-radius:2px;background:none;color:#2b61d6;font:inherit;vertical-align:baseline;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sb-renewal .sb-content .sb-support-redirect button:hover{background:none;color:#1f4fb8}
 @media(max-width:760px){
  .sb-content .sb-inquiry-form .board_write{padding:12px}
  .sb-content .sb-inquiry-form th{width:100%}
@@ -167,4 +187,17 @@
  .sb-content .sb-inquiry-form .juso{flex-direction:column;align-items:stretch}
  .sb-content .sb-inquiry-form .juso input{width:100%;min-width:0}
  .sb-content .sb-inquiry-form .clauseArea>.scroll{padding:16px}
+ #soft-bank-renewal .sb-main-btn{width:100%}
+}
+
+/* 구입문의 상단 버튼 6개를 한 줄로 표시. 폭이 모자라는 태블릿·모바일은 기존처럼 줄바꿈 */
+@media(min-width:961px){
+.sb-v2.sb-consult .sb-hero nav{flex-wrap:nowrap;max-width:none;gap:8px}
+.sb-v2.sb-consult .sb-hero nav a{flex:none;padding-inline:14px;white-space:nowrap}
+.sb-v2.sb-consult .sb-hero:has(nav) .sb-hero-asset{--float-base-y:0px;top:16px;right:20px;translate:none;width:280px;height:150px}
+}
+@media(min-width:1280px){
+.sb-v2.sb-consult .sb-hero nav{gap:10px}
+.sb-v2.sb-consult .sb-hero nav a{padding-inline:18px}
+.sb-v2.sb-consult .sb-hero:has(nav) .sb-hero-asset{--float-base-y:-50%;top:50%;translate:0 -50%;height:250px}
 }

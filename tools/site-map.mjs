@@ -34,6 +34,25 @@ export const aliases = new Map([
   ['/customer/', 'subpages/customer/faq.html'],
 ]);
 
+/**
+ * Addresses that stay on the live Classic ASP server for now: boards, FAQ, member pages, the
+ * partnership form and the legal documents that those pages link to. The static copies of them are
+ * snapshots or previews, so build-gabia.mjs links to the server and build-redirects.mjs leaves
+ * these files alone. Drop an entry once its page works in the new design.
+ */
+const keptOnServer = [
+  /^\/(?:member|community|customer|government|amaranth10|bizbox|icube|omniesol|pms)\//i,
+  /^\/purchase\/(?!inquiry\.asp)/i,
+  /^\/company\/(?:privacy|clause)\.asp$/i,
+];
+export const staysOnServer = oldPath => keptOnServer.some(pattern => pattern.test(oldPath));
+
+/** New page -> address on the server, for every page that stays there. */
+export const serverAddress = new Map([
+  ...pages.filter(entry => staysOnServer(entry.oldPath)).map(entry => [entry.page, entry.oldPath]),
+  ...posts.filter(post => staysOnServer(post.oldPath)).map(post => [post.page, `${post.oldPath}?mode=view&idx=${post.idx}`]),
+]);
+
 const byOldPath = new Map(pages.map(entry => [entry.oldPath, entry.page]));
 
 /** New site-relative path ('' is the home page) for an old path, or undefined when unknown. */
