@@ -12,17 +12,29 @@ import {load} from 'cheerio';
 // In every page: links use the .asp addresses, files are referenced from the site root, canonical and
 // Open Graph addresses are the .asp ones, the preview-only form blocking is removed and the site's
 // Google tag and Tag Manager snippets are included. Templates get the original form handlers back.
-const out = 'dist/asp';
+//
+// With --upload it writes dist/upload/ instead: only what goes to the live server, in upload order.
+// The contents of each numbered folder go to the web root (see renewal/ASP-DEPLOY.md).
+//  1-common/  CSS, JS and images; none of them exist on the server yet
+//  2-check/   three pages under *_new.asp names, to look at on the server before anything is overwritten
+//  3-pages/   product, company, enquiry and government-support pages under their .asp addresses
+//  4-main/    index.asp
+const upload = process.argv.includes('--upload');
+const out = upload ? 'dist/upload' : 'dist/asp';
+const common = upload ? `${out}/1-common` : `${out}/site`;
 const site = 'https://www.duzon119.co.kr';
 const seo = JSON.parse(readFileSync('reference/seo-meta.json', 'utf8'));
 
 // Renewal page -> address on the ASP site.
-const addresses = new Map([['index.html', '/'], ['subpages/product/ifrs18.html', '/product/ifrs18.asp']]);
+const addresses = new Map([['index.html', '/'], ['subpages/product/ifrs18.html', '/product/ifrs18.asp'], ['subpages/government/apply.html', '/government/apply.asp']]);
 for (const [page, head] of Object.entries(seo)) if (head?.url && !addresses.has(page)) {
   const u = new URL(head.url);
   addresses.set(page, u.pathname.replace(/\/index\.asp$/i, '/') + u.search);
 }
-const isStatic = page => /^subpages\/(product|company)\//.test(page);
+// The enquiry and government-support forms are checked and sent by their own scripts, so they need no ASP code.
+const isStatic = page => /^subpages\/(product|company)\//.test(page) || ['subpages/purchase/inquiry.html', 'subpages/government/apply.html'].includes(page);
+const checkPages = new Set(['index.html', 'subpages/product/pms.html', 'subpages/purchase/inquiry.html']);
+const aspHead = '<%@ Language="VBScript" CodePage="65001" %><% Response.Charset = "utf-8" %>';
 const fileFor = address => address.split('?')[0].replace(/^\//, '');
 
 async function walk(dir) {
@@ -106,7 +118,7 @@ function restoreHandlers($, page) {
 }
 
 await fs.rm(out, {recursive: true, force: true});
-const pages = ['index.html', ...(await walk('subpages')).filter(f => f.endsWith('.html') && f !== 'subpages/index.html')];
+const pages = ['index.html', ...(await walk('subpages')).filter(f => f.endsWith('.html') && f !== 'subpages/index.html')].filter(page => !upload || page === 'index.html' || isStatic(page));
 const report = {site: [], templates: [], restored: {}};
 for (const page of pages) {
   const address = addresses.get(page);
@@ -122,12 +134,31 @@ for (const page of pages) {
   $('body').removeAttr('data-preview');
   $('[data-preview-form]').removeAttr('data-preview-form');
   $('.sb-preview-dialog').remove();
+  // The preview's own loader starts the same Google tags; keeping both would count every visit twice.
+  $('script[src*="assets/analytics.js"]').remove();
+  const checkCopy = upload && checkPages.has(page) ? load($.html()) : null;
   $('head').append(`\n${tagHead}\n`);
   $('body').prepend(`\n${tagBody}\n`);
-  const template = !isStatic(page);
+  // Hidden from search while it was a draft; the server copy is the published one.
+  if (page === 'subpages/government/apply.html') $('meta[name="robots"]').attr('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  const template = !upload && !isStatic(page);
   if (template) { const n = restoreHandlers($, page); if (n) report.restored[page] = n; }
   // Canonical, Open Graph and JSON-LD addresses of renewal pages -> their .asp addresses.
-  let html = $.html().replace(/https:\/\/www\.duzon119\.co\.kr\/(subpages\/[^"'\s<>\\]+?\.html)/g, (all, p) => addresses.has(p) ? site + addresses.get(p) : all);
+  const toLive = text => text.replace(/https:\/\/www\.duzon119\.co\.kr\/(subpages\/[^"'\s<>\\]+?\.html)/g, (all, p) => addresses.has(p) ? site + addresses.get(p) : all);
+  const html = toLive($.html());
+  if (upload) {
+    if (html.includes('<%')) throw new Error(`${page} contains <%, which the server would run as ASP`);
+    const name = fileFor(address) || 'index.asp';
+    const write = async (file, text) => { await fs.mkdir(path.dirname(file), {recursive: true}); await fs.writeFile(file, aspHead + text); };
+    await write(`${out}/${page === 'index.html' ? '4-main' : '3-pages'}/${name}`, html);
+    if (checkCopy) {
+      checkCopy('meta[name="robots"]').remove();
+      checkCopy('head').prepend('<meta name="robots" content="noindex, nofollow">');
+      await write(`${out}/2-check/${name.replace(/\.asp$/, '_new.asp')}`, toLive(checkCopy.html()));
+    }
+    report.site.push(`${page} -> ${address}`);
+    continue;
+  }
   const dest = template ? `${out}/templates/${fileFor(address) || 'index.asp'}${address.includes('?') ? '.' + new URLSearchParams(address.split('?')[1]).get('idx') : ''}.html` : `${out}/site/${fileFor(address)}`;
   await fs.mkdir(path.dirname(dest), {recursive: true});
   await fs.writeFile(dest, html);
@@ -148,14 +179,16 @@ for (const file of shared) {
   if (file.endsWith('.js')) text = jsPage(text, file);
   if (file.endsWith('.css')) cssQueue.push(file);
   if (file.endsWith('.html')) { const $ = load(text, null, false); $('[href]').each((i, e) => $(e).attr('href', rewrite($(e).attr('href'), file))); $('[src]').each((i, e) => $(e).attr('src', rewrite($(e).attr('src'), file))); text = $.html(); }
-  await fs.mkdir(path.dirname(`${out}/site/${file}`), {recursive: true});
-  await fs.writeFile(`${out}/site/${file}`, text);
+  await fs.mkdir(path.dirname(`${common}/${file}`), {recursive: true});
+  await fs.writeFile(`${common}/${file}`, text);
 }
 // Assets named in JS (news thumbnails, the IFRS 18 notice banner ...).
 for (const file of [...shared.filter(f => f.endsWith('.js')), 'assets/news-data.js']) {
   for (const m of readFileSync(file, 'utf8').matchAll(/['"`](?:\.\.\/|\/)*(assets\/[^'"`?#]+)/g)) if (existsSync(m[1])) used.add(m[1]);
 }
 used.add('assets/news-data.js'); used.add('assets/swiper-bundle.min.js');
+// Named only by full address in the share previews and structured data.
+used.add('assets/og-image.jpg'); used.add('assets/logo.png');
 // CSS url()s, including stylesheets inside assets/.
 const seen = new Set();
 while (cssQueue.length) {
@@ -174,7 +207,7 @@ while (cssQueue.length) {
 let bytes = 0;
 for (const file of used) {
   if (!file.startsWith('assets/')) continue;
-  const dest = `${out}/site/${servedName(file)}`;
+  const dest = `${common}/${servedName(file)}`;
   await fs.mkdir(path.dirname(dest), {recursive: true});
   if (file === 'assets/news-data.js') await fs.writeFile(dest, jsPage(readFileSync(file, 'utf8'), file));
   else await fs.copyFile(file, dest);
@@ -192,7 +225,7 @@ ${[['.webp', 'image/webp'], ['.json', 'application/json'], ['.woff2', 'font/woff
   </system.webServer>
 </configuration>
 `;
-for (const dir of ['assets', 'renewal']) await fs.writeFile(`${out}/site/${dir}/web.config`, webConfig);
+for (const dir of ['assets', 'renewal']) await fs.writeFile(`${common}/${dir}/web.config`, webConfig);
 
 await fs.copyFile('renewal/ASP-DEPLOY.md', `${out}/README.md`);
 await fs.writeFile(`${out}/report.json`, JSON.stringify({...report, renamed: Object.fromEntries(renamed), missing: [...missing], assets: used.size, assetBytes: bytes}, null, 1));
