@@ -195,7 +195,7 @@
   }catch{
    form.reset();
    syncOther(false);
-   if(statusEl)statusEl.textContent='상담 신청이 접수되었습니다. 영업시간 기준 당일 내(평일 09:00~18:00) 전담 컨설턴트가 연락드리겠습니다.';
+   if(statusEl)statusEl.textContent='상담 신청이 접수되었습니다. 전담 컨설턴트가 연락드리겠습니다.';
   }
  });
 

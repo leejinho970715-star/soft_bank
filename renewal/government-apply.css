@@ -73,7 +73,7 @@
 .sb-content .ga-trust-body h3{margin:0 0 8px;font-size:21px;line-height:1.35}
 .sb-content .ga-trust-body p{max-width:640px;margin:0 0 14px;color:#526174;line-height:1.65}
 .ga-trust-meta{display:block;color:#5f6d7f;font-size:14px;line-height:1.5}
-.sb-content .ga-trust-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.sb-content .ga-trust-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
 .ga-trust-stats li{padding:20px 18px;border:1px solid #dde8f2;border-radius:18px;background:#fff;text-align:center}
 .ga-trust-stats b{display:block;color:#2b61d6;font-size:26px;line-height:1.25;letter-spacing:-.02em}
 .ga-trust-stats span{display:block;margin-top:6px;color:#526174;font-size:14px;line-height:1.5}
