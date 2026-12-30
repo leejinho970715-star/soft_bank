@@ -1,0 +1,91 @@
+name: Deploy to Gabia
+
+# Uploads the site to Gabia web hosting over FTP.
+# Runs only when someone starts it from the Actions tab; pushing to main uploads nothing.
+# It does nothing until the three GABIA_FTP_* secrets and the folder variable for the chosen
+# target are registered under Settings > Secrets and variables > Actions. See README "가비아 배포".
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "올릴 곳"
+        type: choice
+        options:
+          - 시험
+          - 공개
+        default: 시험
+      dry_run:
+        description: "미리보기만 (서버에 올리지 않고 올릴 파일 목록만 확인)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: gabia-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      FTP_SERVER: ${{ secrets.GABIA_FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.GABIA_FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.GABIA_FTP_PASSWORD }}
+      # Each target has its own folder variable, so a test upload can never land in the live folder.
+      FTP_SERVER_DIR: ${{ inputs.target == '공개' && vars.GABIA_FTP_SERVER_DIR || inputs.target == '시험' && vars.GABIA_FTP_TEST_DIR || '' }}
+      FTP_DIR_NAME: ${{ inputs.target == '공개' && 'GABIA_FTP_SERVER_DIR' || 'GABIA_FTP_TEST_DIR' }}
+      LIVE_DIR: ${{ vars.GABIA_FTP_SERVER_DIR }}
+      TARGET: ${{ inputs.target }}
+    steps:
+      - name: Check Gabia settings
+        id: config
+        run: |
+          missing=""
+          [ -n "$FTP_SERVER" ] || missing="$missing GABIA_FTP_SERVER(secret)"
+          [ -n "$FTP_USERNAME" ] || missing="$missing GABIA_FTP_USERNAME(secret)"
+          [ -n "$FTP_PASSWORD" ] || missing="$missing GABIA_FTP_PASSWORD(secret)"
+          [ -n "$FTP_SERVER_DIR" ] || missing="$missing $FTP_DIR_NAME(variable)"
+          if [ -n "$missing" ]; then
+            echo "::notice::가비아 배포를 건너뜁니다. 등록되지 않은 설정:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$FTP_SERVER_DIR" in
+            */) ;;
+            *) echo "::error::$FTP_DIR_NAME 값은 / 로 끝나야 합니다. 예: /www/new/"; exit 1 ;;
+          esac
+          if [ "$TARGET" = "시험" ] && [ "$FTP_SERVER_DIR" = "$LIVE_DIR" ]; then
+            echo "::error::시험 폴더와 공개 폴더가 같습니다. GABIA_FTP_TEST_DIR을 다른 폴더로 바꾸세요."
+            exit 1
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.ready == 'true'
+        with:
+          node-version: 20
+
+      - name: Prepare upload folder
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          if [ "$TARGET" = "공개" ]; then node tools/build-gabia.mjs; else node tools/build-gabia.mjs --test; fi
+
+      - name: Upload to Gabia
+        if: steps.config.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.GABIA_FTP_SERVER }}
+          username: ${{ secrets.GABIA_FTP_USERNAME }}
+          password: ${{ secrets.GABIA_FTP_PASSWORD }}
+          protocol: ${{ vars.GABIA_FTP_PROTOCOL || 'ftp' }}
+          port: ${{ vars.GABIA_FTP_PORT || '21' }}
+          local-dir: ./gabia/
+          server-dir: ${{ env.FTP_SERVER_DIR }}
+          dry-run: ${{ inputs.dry_run }}

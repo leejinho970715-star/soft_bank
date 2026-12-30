@@ -1,0 +1,13 @@
+{
+  "name": "아이원소프트뱅크",
+  "short_name": "아이원소프트뱅크",
+  "lang": "ko",
+  "start_url": "./",
+  "display": "browser",
+  "theme_color": "#0369ec",
+  "background_color": "#ffffff",
+  "icons": [
+    {"src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "assets/favicon.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

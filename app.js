@@ -1,3 +1,4 @@
+const appBase = document.currentScript?.src || location.href;
 (() => {
   const root = document.getElementById('soft-bank-renewal');
   if (!root) return;
@@ -15,7 +16,6 @@
   window.addEventListener('keydown', cancelTopScroll);
   topButton.addEventListener('click', () => {
     cancelTopScroll();
-    window.dispatchEvent(new Event('sb:back-to-top'));
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       window.scrollTo({top: 0, left: 0, behavior: 'instant'});
       return;
@@ -185,6 +185,44 @@
       } catch(error) {status.textContent=error.message || '연결에 실패했습니다. 잠시 후 다시 시도해 주세요.';}
       finally {cardSubmitting=false;submit.disabled=!consentFields.every(field=>field.checked);}
     });
+  }
+
+  const supportButtons = $$('[data-support-open]');
+  if (supportButtons.length) {
+    const gateDialog = document.createElement('dialog');
+    gateDialog.id = 'sb-sales-gate-dialog';
+    gateDialog.className = 'sb-sales-gate-dialog';
+    gateDialog.setAttribute('aria-labelledby', 'sb-sales-gate-title');
+    const resolveSubpage = rel => new URL(rel, appBase).href;
+    const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+    const contactRow = (name, page, tel = '', menu = '') => `<li><div><strong>${name}</strong>${tel ? `<a class="sb-gate-tel" href="tel:${tel.replace(/-/g, '')}">${tel}${menu ? `<small>${menu}</small>` : ''}</a>` : ''}</div><a class="sb-gate-page" href="${resolveSubpage(page)}" aria-label="${name} 고객센터">고객센터${icon('<path d="m9 18 6-6-6-6"/>')}</a></li>`;
+    gateDialog.innerHTML = `<header><div><h2 id="sb-sales-gate-title">사용 중인 제품 문의</h2><p>평일 09:00~18:00</p></div><button type="button" class="sb-gate-close" aria-label="안내창 닫기">${icon('<path d="M18 6 6 18M6 6l12 12"/>')}</button></header>
+      <ul class="sb-gate-list">
+        ${contactRow('Amaranth 10', 'subpages/amaranth10/inquiry.html', '1877-1859', '1번')}
+        ${contactRow('Bizbox Alpha', 'subpages/bizbox/inquiry.html', '1877-1859', '2번')}
+        ${contactRow('iCUBE / G20', 'subpages/icube/inquiry.html', '1877-0840')}
+        ${contactRow('OmniEsol', 'subpages/omniesol/inquiry.html')}
+        <li><a class="sb-gate-remote" href="https://rs.neors.com/" target="_blank" rel="noopener noreferrer" aria-label="원격지원 (새 창)">원격지원${icon('<path d="M7 17 17 7M8 7h9v9"/>')}</a></li>
+      </ul>`;
+    root.append(gateDialog);
+    let lastGateTrigger = null;
+    const closeGate = () => { if (gateDialog.open) gateDialog.close(); };
+    gateDialog.querySelector('.sb-gate-close').addEventListener('click', closeGate);
+    gateDialog.addEventListener('click', e => {
+      if (e.target === gateDialog) {
+        const r = gateDialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeGate();
+      }
+    });
+    gateDialog.addEventListener('close', () => {
+      document.body.classList.remove('sb-gate-open');
+      lastGateTrigger?.focus({preventScroll: true});
+    });
+    supportButtons.forEach(button => button.addEventListener('click', () => {
+      lastGateTrigger = button;
+      gateDialog.showModal();
+      document.body.classList.add('sb-gate-open');
+    }));
   }
 
   const closeOutsidePanels = (event) => {
@@ -407,113 +445,32 @@
   }
 })();
 
-// Home paging uses native window scrolling, keeping ScrollTrigger's scroller intact.
+// Home sections change height as images and fonts load; keep ScrollTrigger positions current.
 (() => {
   const root = document.getElementById('soft-bank-renewal');
   const main = root?.querySelector(':scope > main');
   if (!main?.querySelector(':scope > .hero') || document.body.classList.contains('sb-renewal')) return;
-  const sections = [...main.children].filter(el => el.tagName === 'SECTION');
-  const footer = root.querySelector(':scope > footer');
-  if (footer) sections.push(footer);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, active = false, lastWheel = 0, delta = 0, direction = 0, refreshTimer;
-  const blocked = () => root.inert || document.body.matches('.intro-open,.modal-open,.sb-notice-open') ||
-    !!root.querySelector('.gnb.open,dialog[open],.legal-modal.open');
-  const cancel = () => {
-    cancelAnimationFrame(frame);
-    active = false;
-    document.documentElement.classList.remove('sb-home-paging');
+  let refreshTimer;
+  // true: 스크롤 중이면 끝난 뒤에 다시 계산해 관성 스크롤을 끊지 않습니다.
+  const refresh = () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => window.ScrollTrigger?.refresh(true), 180);
   };
-  function stops() {
-    const header = root.querySelector('.site-header')?.getBoundingClientRect().height || 0;
-    const viewport = Math.max(1, innerHeight-header);
-    const max = Math.max(0, document.documentElement.scrollHeight-innerHeight);
-    const positions = [0,max];
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      const top = Math.max(0, Math.min(max, scrollY+rect.top-header));
-      const bottom = Math.max(top, Math.min(max, scrollY+rect.bottom-innerHeight));
-      positions.push(top);
-      // Overlapping viewport-sized stops preserve every line in tall sections.
-      for (let y=top+viewport*.88; y<bottom-2; y+=viewport*.88) positions.push(y);
-      if (bottom>top+2) positions.push(bottom);
-    }
-    return positions.sort((a,b)=>a-b).filter((y,i,all)=>!i || y-all[i-1]>2);
-  }
-  function move(sign,edge) {
-    const points = stops();
-    const target = edge==='start' ? 0 : edge==='end' ? points.at(-1) :
-      sign>0 ? points.find(y=>y>scrollY+3) : points.findLast(y=>y<scrollY-3);
-    if (target===undefined || Math.abs(target-scrollY)<2) return;
-    cancel(); active=true;
-    document.documentElement.classList.add('sb-home-paging');
-    const from=scrollY, start=performance.now();
-    const duration=Math.min(850,Math.max(450,Math.abs(target-from)*.65));
-    const tick = now => {
-      if (blocked() || reduced.matches) { cancel(); return; }
-      const t=Math.min(1,(now-start)/duration);
-      const ease=t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
-      window.scrollTo({top:from+(target-from)*ease,behavior:'instant'});
-      if(t<1) frame=requestAnimationFrame(tick); else cancel();
-    };
-    frame=requestAnimationFrame(tick);
-  }
-  function nativeTarget(target) {
-    if (!(target instanceof Element)) return true;
-    if (target.closest('input,textarea,select,[contenteditable="true"],.legal-modal,.chat,.gnb,.quick-menu')) return true;
-    for(let el=target;el && el!==root;el=el.parentElement) {
-      if (/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight>el.clientHeight+2) return true;
-    }
-    return false;
-  }
-  window.addEventListener('wheel',event=>{
-    if(event.defaultPrevented || reduced.matches || blocked() || event.ctrlKey || event.metaKey ||
-       Math.abs(event.deltaX)>Math.abs(event.deltaY) || nativeTarget(event.target) || !event.deltaY) return;
-    event.preventDefault();
-    const now=performance.now(),sign=Math.sign(event.deltaY),fresh=now-lastWheel>180;
-    lastWheel=now;
-    if(active) { delta=0; return; }
-    // Ignore a trackpad's inertial tail until the next distinct gesture.
-    if(!fresh && delta===0) return;
-    if(fresh || direction!==sign) delta=0;
-    direction=sign;
-    delta+=event.deltaY*(event.deltaMode===1 ? 16 : event.deltaMode===2 ? innerHeight : 1);
-    if(Math.abs(delta)>=24) { delta=0; move(sign); }
-  },{passive:false});
-  window.addEventListener('keydown',event=>{
-    if(event.key==='Escape') { cancel(); return; }
-    if(event.defaultPrevented || reduced.matches || blocked() || nativeTarget(event.target) ||
-       event.target.closest?.('button,a,[role="button"],.swiper') || event.altKey || event.ctrlKey || event.metaKey) return;
-    const down=['ArrowDown','PageDown',' '].includes(event.key);
-    const up=['ArrowUp','PageUp'].includes(event.key) || (event.key===' ' && event.shiftKey);
-    if(!down && !up && !['Home','End'].includes(event.key)) return;
-    event.preventDefault();
-    if(!active) move(up ? -1 : 1,event.key==='Home' ? 'start' : event.key==='End' ? 'end' : undefined);
-  });
-  // Touch, links and scrollbar dragging remain native and interrupt the animation.
-  window.addEventListener('pointerdown',cancel,{passive:true});
-  window.addEventListener('touchstart',cancel,{passive:true});
-  window.addEventListener('hashchange',cancel);
-  window.addEventListener('sb:back-to-top',()=>{cancel();delta=0;lastWheel=performance.now();});
-  window.addEventListener('pagehide',cancel);
-  reduced.addEventListener('change',cancel);
-  const refresh=()=>{
-    cancel(); clearTimeout(refreshTimer);
-    refreshTimer=setTimeout(()=>window.ScrollTrigger?.refresh(),180);
-  };
-  window.addEventListener('resize',refresh);
-  window.addEventListener('load',refresh,{once:true});
+  window.addEventListener('resize', refresh);
+  window.addEventListener('load', refresh, {once: true});
   document.fonts?.ready.then(refresh);
-  const observer=new ResizeObserver(refresh);
-  sections.forEach(el=>observer.observe(el));
+  const observer = new ResizeObserver(refresh);
+  [...main.children, root.querySelector(':scope > footer')]
+    .filter(el => el?.matches('section,footer')).forEach(el => observer.observe(el));
 })();
 
 // Display the captured original legal documents in full.
+const legalBase = document.currentScript?.src || location.href;
 for (const [key, id] of [['privacy', 'privacy-modal'], ['terms', 'terms-modal']]) {
   const panel = document.querySelector('#' + id + ' .legal-scroll');
   if (!panel) continue;
   panel.textContent = '문서를 불러오는 중입니다.';
-  fetch(new URL('renewal/' + key + '.html', document.currentScript?.src || location.href)).then(r => { if (!r.ok) throw new Error('Document unavailable'); return r.text(); }).then(html => { panel.innerHTML = html; }).catch(() => { panel.textContent = '문서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; });
+  fetch(new URL('renewal/' + key + '.html', legalBase)).then(r => { if (!r.ok) throw new Error('Document unavailable'); return r.text(); }).then(html => { panel.innerHTML = html; panel.querySelectorAll('img[src^="/assets/"]').forEach(img => { img.src = new URL(img.getAttribute('src').slice(1), legalBase); }); }).catch(() => { panel.textContent = '문서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; });
 }
 
 // Side-by-side buttons share one size: each button in a row gets the largest button's width and height as its minimum.

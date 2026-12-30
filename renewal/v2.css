@@ -10,7 +10,7 @@
 .sb-v2 .sb-hero{position:relative;border:0;background:radial-gradient(ellipse at 75% 40%,#d6f3ff 0,transparent 50%),linear-gradient(125deg,#f7fcff 20%,#e7f3ff 100%)}
 .sb-v2 .sb-hero{background:#e4f2ff url('../assets/subpages/sub-visual.png') center/cover no-repeat}
 .sb-v2 .sb-hero>div{position:relative;min-height:520px;padding:112px 32px 48px;display:flex;flex-direction:column;justify-content:center}
-.sb-v2 .sb-hero>div>p,.sb-v2 .sb-hero h1{position:relative;max-width:55%;z-index:1}.sb-v2 .sb-hero h1{font-size:clamp(36px,4.4vw,64px);font-weight:800;letter-spacing:-.06em;margin-bottom:48px}.sb-v2 .sb-hero>div>p{color:#407cdb;letter-spacing:.05em}
+.sb-v2 .sb-hero>div>p,.sb-v2 .sb-hero h1{position:relative;max-width:55%;z-index:1}.sb-v2 .sb-hero h1{font-size:clamp(36px,4.4vw,64px);font-weight:800;letter-spacing:-.06em;margin-bottom:48px}.sb-v2 .sb-hero>div>p{color:#225bb4;letter-spacing:.05em}
 .sb-v2 .sb-hero nav{position:relative;z-index:2;max-width:65%;gap:8px}.sb-v2 .sb-hero nav a{border:0;background:#ffffffd9;box-shadow:0 3px 15px #73b8f00d;padding:10px 20px}.sb-v2 .sb-hero nav a[aria-current]{background:linear-gradient(100deg,#79d2ef,#528ddd);color:#fff}
 .sb-v2 .sb-hero-asset{position:absolute;right:0;top:20px;width:46%;height:450px;object-fit:contain;animation:sb-float 6s ease-in-out infinite;pointer-events:none}
 .sb-v2 .sb-content{max-width:1320px;padding-top:80px;padding-bottom:110px}.sb-v2 .sb-content .contWrap>div{margin:0;padding:70px 0}.sb-v2 .sb-content .sb-feature{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;border-bottom:1px solid #e9f0f6}.sb-v2 .sb-feature:nth-child(even) .cont_txt{order:2}.sb-v2 .sb-feature:nth-child(even) .img{order:1}
@@ -64,7 +64,7 @@
 
 
 /* Hero alignment and stable GSAP return state */
-.sb-v2 .sb-hero-asset{top:50%;translate:0 -50%}.sb-v2.sb-product-logo .sb-hero-asset{top:50%;translate:0 -50%}.sb-v2 .sb-scroll-intro .sb-intro-backdrop{opacity:1!important;visibility:visible!important}.sb-renewal .site-header .header-actions .pill.light{background:#4b90e2}.sb-renewal .site-header .header-actions .pill:not(.light){background:#2b61d6}@media(max-width:760px){.sb-v2 .sb-hero-asset,.sb-v2.sb-product-logo .sb-hero-asset{top:50%;translate:0 -50%}}
+.sb-v2 .sb-hero-asset{top:50%;translate:0 -50%}.sb-v2.sb-product-logo .sb-hero-asset{top:50%;translate:0 -50%}.sb-v2 .sb-scroll-intro .sb-intro-backdrop{opacity:1!important;visibility:visible!important}.sb-renewal .site-header .header-actions .pill.light{background:#2375d8}.sb-renewal .site-header .header-actions .pill:not(.light){background:#2b61d6}@media(max-width:760px){.sb-v2 .sb-hero-asset,.sb-v2.sb-product-logo .sb-hero-asset{top:50%;translate:0 -50%}}
 
 .sb-product-scroll-top .pin-spacer>.sb-hero{transform:translate3d(0,0,0)!important}
 
@@ -74,4 +74,11 @@
 .sb-v2:not(.sb-product) .sb-hero h1{margin-bottom:16px;font-size:32px}
 .sb-v2:not(.sb-product) .sb-hero-asset{position:static;order:2;top:auto;right:auto;translate:none;transform:none;animation:none;width:190px;height:170px;margin:0 auto 18px}
 .sb-v2:not(.sb-product) .sb-hero nav{order:3;max-width:100%;gap:8px}
+}
+
+/* Compact desktop headers for information, board and member pages (product pages keep their own height). */
+@media(min-width:761px){
+.sb-v2:not(.sb-product) .sb-hero>div{min-height:300px;padding:32px}
+.sb-v2:not(.sb-product) .sb-hero h1{margin-bottom:24px}
+.sb-v2:not(.sb-product) .sb-hero-asset{height:250px}
 }
