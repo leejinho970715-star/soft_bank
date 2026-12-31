@@ -222,3 +222,29 @@
   HTMLFormElement.prototype.submit.call(buildTransport());
  });
 })();
+
+/* 월별 일정 리본 팝업: 닫으면 이번 방문에서만, '오늘 하루 동안 열지 않기'는 자정까지 숨깁니다. */
+(()=>{
+ const ribbon=document.getElementById('ga-ribbon');
+ if(!ribbon)return;
+ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const storageKey='sb-gov-schedule-hidden';
+ let hidden=false;
+ try{hidden=localStorage.getItem(storageKey)===today();}catch{}
+ if(hidden)return;
+ const fit=()=>document.body.style.setProperty('--ga-ribbon-height',`${ribbon.offsetHeight}px`);
+ const close=()=>{
+  ribbon.hidden=true;
+  removeEventListener('resize',fit);
+  document.body.classList.remove('ga-ribbon-open');
+ };
+ ribbon.hidden=false;
+ document.body.classList.add('ga-ribbon-open');
+ fit();
+ addEventListener('resize',fit);
+ ribbon.querySelector('[data-ribbon-close]').addEventListener('click',close);
+ ribbon.querySelector('[data-ribbon-hide]').addEventListener('click',()=>{
+  try{localStorage.setItem(storageKey,today());}catch{}
+  close();
+ });
+})();

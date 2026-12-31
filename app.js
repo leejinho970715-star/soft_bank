@@ -187,6 +187,18 @@ const appBase = document.currentScript?.src || location.href;
     });
   }
 
+  // On customer-center pages the header button leads to maintenance contacts, not to the sales form.
+  const salesPill = document.body.classList.contains('sb-support') && $('.header-actions a[href*="purchase/inquiry"]');
+  if (salesPill) {
+    const carePill = document.createElement('button');
+    carePill.type = 'button';
+    carePill.className = `${salesPill.className} sb-care-pill`;
+    carePill.setAttribute('aria-haspopup', 'dialog');
+    carePill.dataset.supportOpen = '';
+    carePill.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>유지보수</span>';
+    salesPill.replaceWith(carePill);
+  }
+
   const supportButtons = $$('[data-support-open]');
   if (supportButtons.length) {
     const gateDialog = document.createElement('dialog');

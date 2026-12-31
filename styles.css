@@ -145,17 +145,16 @@ body.modal-open {overflow:hidden}
 @media(max-width:700px){.quick-left{left:8px;top:auto;bottom:112px;width:112px}.quick-left .quick-toggle{height:34px;font-size:12px}.quick-left .quick-menu a{height:112px;font-size:13px}.quick-left .quick-menu img{width:54px;height:54px;margin-bottom:4px}.quick-popover{right:12px;bottom:159px;width:190px}.quick-popover a{min-height:68px}.quick-popover img{width:50px;height:50px;flex-basis:50px}.chat{right:110px;bottom:98px}}
 #soft-bank-renewal /* Original right quick bar with hover details */
 .quick-popover {right:24px;bottom:195px;width:104px;padding:0;border:1px solid #d6d6d6;border-radius:0;background:#fff;box-shadow:0 14px 38px rgba(21,55,103,.16);overflow:visible}
-#soft-bank-renewal .quick-popover>strong {display:flex;align-items:center;height:34px;padding-left:18px;border-radius:0;background:#2375d8;color:#fff;font-size:13px;font-weight:500}
+#soft-bank-renewal .quick-popover strong {display:flex;align-items:center;height:34px;padding-left:18px;border-radius:0;background:#2375d8;color:#fff;font-size:13px;font-weight:500}
 #soft-bank-renewal .quick-popover .right-quick-item {position:relative;display:grid;place-items:center;width:100%;height:88px;min-height:88px;padding:0;border-radius:0;background:#fff}
 #soft-bank-renewal .quick-popover .right-quick-item:hover {background:#f8fbff}
 #soft-bank-renewal .quick-popover .right-quick-item img {width:64px;height:64px;object-fit:contain;flex:none}
 #soft-bank-renewal .quick-detail {position:absolute;right:calc(100% + 10px);top:50%;width:240px;padding:13px 20px;border-radius:0;background:#202020;color:#fff;font-size:16px;font-style:normal;font-weight:600;line-height:1.25;text-align:left;white-space:nowrap;opacity:0;visibility:hidden;transform:translate(12px,-50%);transition:.22s;pointer-events:none}
 #soft-bank-renewal .right-quick-item:hover .quick-detail, #soft-bank-renewal .right-quick-item:focus-visible .quick-detail {opacity:1;visibility:visible;transform:translate(0,-50%)}
-#soft-bank-renewal .quick-detail b {font-weight:800}.quick-detail.multi{width:240px;padding:0;background:transparent;border-radius:0}
-#soft-bank-renewal .quick-detail.multi i {display:block;margin:5px 0;padding:12px 20px;border-radius:0;background:#2f64db;color:#fff;font-style:normal}
+#soft-bank-renewal .quick-detail b {font-weight:800}
 #soft-bank-renewal .right-quick-item.kakao .quick-detail {background:#ffe843;color:#252525}
 #soft-bank-renewal .right-quick-item.chat-link .quick-detail {background:#2c863d;color:#fff}
-@media(max-width:700px){.quick-popover{right:12px;bottom:159px;width:90px}.quick-popover>strong{height:32px;padding-left:12px;font-size:12px}.quick-popover .right-quick-item{height:76px;min-height:76px}.quick-popover .right-quick-item img{width:56px;height:56px}.quick-detail{right:calc(100% + 7px);width:205px;padding:11px 16px;font-size:14px}.quick-detail.multi{width:205px}.quick-detail.multi i{padding:10px 16px}}
+@media(max-width:700px){.quick-popover{right:12px;bottom:159px;width:90px}.quick-popover strong{height:32px;padding-left:12px;font-size:12px}.quick-popover .right-quick-item{height:76px;min-height:76px}.quick-popover .right-quick-item img{width:56px;height:56px}.quick-detail{right:calc(100% + 7px);width:205px;padding:11px 16px;font-size:14px}.quick-detail.multi{width:205px}.quick-detail.multi i{padding:10px 16px}}
 
 /* Leave a clickable side tab when the left quick menu is folded */
 .quick-left .quick-toggle{position:relative;cursor:pointer}
@@ -233,7 +232,7 @@ footer>nav .footer-checklist{display:inline-flex;align-items:center;gap:5px}
  #soft-bank-renewal .quick-left .quick-menu a{height:88px;min-height:88px;font-size:11px;line-height:1.35;padding:6px 3px}
  #soft-bank-renewal .quick-left .quick-menu img{width:40px;height:40px;margin-bottom:5px}
  #soft-bank-renewal .quick-popover{right:12px;bottom:132px;width:66px}
- #soft-bank-renewal .quick-popover>strong{height:26px;padding:0;justify-content:center;font-size:10px}
+ #soft-bank-renewal .quick-popover strong{height:26px;padding:0;justify-content:center;font-size:10px}
  #soft-bank-renewal .quick-popover .right-quick-item{height:56px;min-height:56px}
  #soft-bank-renewal .quick-popover .right-quick-item img{width:40px;height:40px}
  #soft-bank-renewal .quick-fab{right:12px;bottom:80px;min-width:84px;height:44px;padding:0 10px;gap:6px;font-size:10px}
@@ -297,7 +296,7 @@ footer>nav .footer-checklist{display:inline-flex;align-items:center;gap:5px}
 #soft-bank-renewal .sb-home-product-screens img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;animation:none!important;transform:none!important}
 #soft-bank-renewal .sb-home-product-screens .sb-home-screen-mobile{max-width:170px;margin:auto}
 #soft-bank-renewal .quick-popover{width:80px;background:#fff;box-shadow:none;backdrop-filter:none}
-#soft-bank-renewal .quick-popover>strong{height:28px;padding:0;justify-content:center;font-size:11px}
+#soft-bank-renewal .quick-popover strong{height:28px;padding:0;justify-content:center;font-size:11px}
 #soft-bank-renewal .quick-popover .right-quick-item{height:clamp(46px,9dvh,68px);min-height:0;background:#fff}
 #soft-bank-renewal .quick-popover .right-quick-item img{width:48px;height:48px}
 #soft-bank-renewal .right-quick-item.anonymous .quick-detail{background:#6154d9;color:#fff}
@@ -416,15 +415,14 @@ html body .site-header .header-actions .pill{white-space:nowrap}
 
 /* Quick bar captions and maintenance contact dialog */
 #soft-bank-renewal .quick-popover{width:86px}
-#soft-bank-renewal .quick-popover>strong{height:30px;font-size:11px;font-weight:700;letter-spacing:-.03em}
+#soft-bank-renewal .quick-popover strong{height:30px;font-size:11px;font-weight:700;letter-spacing:-.03em}
 #soft-bank-renewal .quick-popover .right-quick-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:auto;min-height:66px;padding:7px 4px;border-top:1px solid #eef2f7}
 #soft-bank-renewal .quick-popover .right-quick-item img{width:40px;height:40px}
 #soft-bank-renewal .quick-popover .quick-caption{display:block;color:#34415a;font-size:11px;font-style:normal;font-weight:700;line-height:1.15;letter-spacing:-.03em;text-align:center;white-space:nowrap}
 #soft-bank-renewal .right-quick-item:is(.kakao,.chat-link) .quick-detail{width:256px}
-#soft-bank-renewal .quick-detail .quick-sub{display:block;margin-top:6px;padding-top:6px;border-top:1px solid currentColor;font-size:12px;font-weight:600;opacity:.92}
 @media(max-width:700px){
  #soft-bank-renewal .quick-popover{width:70px}
- #soft-bank-renewal .quick-popover>strong{height:26px;font-size:10px}
+ #soft-bank-renewal .quick-popover strong{height:26px;font-size:10px}
  #soft-bank-renewal .quick-popover .right-quick-item{min-height:56px;padding:5px 2px;gap:2px}
  #soft-bank-renewal .quick-popover .right-quick-item img{width:32px;height:32px}
  #soft-bank-renewal .quick-popover .quick-caption{font-size:10px}
@@ -450,14 +448,22 @@ body.sb-gate-open{overflow:hidden}
 @media(max-width:360px){.sb-sales-gate-dialog{padding-inline:20px}.sb-sales-gate-dialog .sb-gate-list li{gap:8px}}
 .sb-sales-gate-dialog :focus-visible{outline:2px solid #2b61d6;outline-offset:2px}
 
-/* Maintenance entry below the sales-only quick links */
-#soft-bank-renewal .quick-popover .right-quick-item.support{border:0;border-top:4px solid #f0cfa8;background:#fff9f2;font:inherit;cursor:pointer}
+/* Sales and maintenance are two separate quick menus. */
+#soft-bank-renewal .quick-popover{border:0;background:none}
+#soft-bank-renewal .quick-group{border:1px solid #d6d6d6;background:#fff}
+#soft-bank-renewal .quick-group+.quick-group{margin-top:12px;border-color:#e3b98f}
+#soft-bank-renewal .quick-popover .quick-care strong{background:#b84f0c}
+#soft-bank-renewal .quick-popover .right-quick-item.support{border:0;background:#fff9f2;font:inherit;cursor:pointer}
 #soft-bank-renewal .quick-popover .right-quick-item.support .quick-caption{color:#8f3a12}
 #soft-bank-renewal .right-quick-item.support .quick-detail{background:#c2560f;color:#fff}
-@media(min-width:701px) and (max-height:760px){
+@media(min-width:701px) and (max-height:820px){
  #soft-bank-renewal .quick-popover .right-quick-item{min-height:54px;padding:4px;gap:2px}
  #soft-bank-renewal .quick-popover .right-quick-item img{width:32px;height:32px}
 }
+
+/* Header button on customer-center pages */
+html body .site-header .header-actions .sb-care-pill{border:0;font:inherit;cursor:pointer}
+.sb-care-pill svg{flex:0 0 auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Folded left quick menu: show one plus sign. */
 #soft-bank-renewal .quick-left.closed .quick-toggle span{display:none}

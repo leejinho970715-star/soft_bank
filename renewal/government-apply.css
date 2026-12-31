@@ -34,7 +34,7 @@
 
 /* 사업 카드, 절차, 신뢰 근거 */
 .sb-content :is(.ga-cards,.ga-steps){display:grid;gap:20px;margin:0;padding:0;list-style:none}
-.ga-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ga-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ga-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ga-cards>li,.ga-steps>li{padding:28px 24px;border:1px solid #dde8f2;border-radius:20px;background:#fff}
 .ga-cards>li{display:flex;flex-direction:column;align-items:flex-start}
@@ -135,11 +135,44 @@
 .ga-faq li b{margin-right:8px;color:#27374f}
 .sb-content .ga-disclaimer{max-width:760px;margin:24px auto 0;padding:0 22px;color:#5f6d7f;font-size:14px;line-height:1.7}
 
+/* 월별 일정 리본 팝업 */
+.ga-ribbon{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:stretch;background:#fff;border-top:1px solid #c9d9f2;box-shadow:0 -10px 32px #1b3b6b26;animation:ga-ribbon-in .4s cubic-bezier(.22,1,.36,1)}
+.ga-ribbon[hidden]{display:none}
+@keyframes ga-ribbon-in{from{transform:translateY(100%)}}
+#soft-bank-renewal .ga-ribbon-title{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;padding:16px 46px 16px 32px;background:#2b61d6;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 50%,100% 100%,0 100%)}
+#soft-bank-renewal .ga-ribbon-title h2{margin:0;color:#fff;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.025em}
+#soft-bank-renewal .ga-ribbon-title p{margin:2px 0 0;color:#fff;font-size:13px;line-height:1.4}
+.ga-ribbon ul{flex:1;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-evenly;margin:0;padding:0 12px;list-style:none}
+.ga-ribbon li{display:flex}
+.ga-ribbon li a{display:flex;align-items:center;gap:12px;padding:16px 12px;color:#1d1d1f;text-decoration:none}
+.ga-ribbon li b{flex:0 0 auto;min-width:48px;padding:6px 8px;box-sizing:border-box;border-radius:8px;background:#e3edff;color:#2350b3;font-size:16px;font-weight:700;line-height:1.3;text-align:center}
+.ga-ribbon li span{font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.02em;white-space:nowrap}
+.ga-ribbon li small{display:block;color:#526174;font-size:13px;font-weight:500;letter-spacing:0}
+.ga-ribbon-actions{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:0 20px 0 8px}
+#soft-bank-renewal .ga-ribbon-actions button{display:grid;place-items:center;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:none;color:#526174;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+#soft-bank-renewal .ga-ribbon-actions .ga-ribbon-close{width:44px;padding:0;color:#27374f}
+.ga-ribbon-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(hover:hover){.ga-ribbon li a:hover span{color:#2b61d6}#soft-bank-renewal .ga-ribbon-actions button:hover{background:#f0f5ff;color:#1d1d1f}}
+@media(prefers-reduced-motion:reduce){.ga-ribbon{animation:none}}
+.ga-ribbon-open{padding-bottom:var(--ga-ribbon-height,82px)}
+.ga-ribbon-open #soft-bank-renewal .sb-back-to-top{bottom:calc(var(--ga-ribbon-height,82px) + 20px)}
+.sb-page-government-apply [id^=ga_program_]{scroll-margin-top:150px}
+
+@media(max-width:1600px){
+.ga-ribbon{flex-wrap:wrap}
+#soft-bank-renewal .ga-ribbon-title{flex:1;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;padding:9px 20px;clip-path:none}
+.ga-ribbon-actions{padding:0 12px 0 0;background:#2b61d6}
+#soft-bank-renewal .ga-ribbon-actions :is(button,.ga-ribbon-close){min-height:40px;color:#fff}
+.ga-ribbon ul{order:3;flex:1 0 100%}
+.ga-ribbon li a{padding-block:12px}
+}
 @media(max-width:1000px){
 .ga-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sb-content .ga-cards{grid-template-columns:1fr;max-width:720px;margin-inline:auto}
 }
 @media(max-width:760px){
+.ga-ribbon ul{grid-template-columns:repeat(5,max-content);justify-content:start;overflow-x:auto}
+#soft-bank-renewal .ga-ribbon-title p{display:none}
 /* 상담 버튼이 첫 화면에 들어오도록 이 페이지만 배너 그림을 숨깁니다. */
 .sb-page-government-apply .sb-hero .sb-hero-asset{display:none}
 .sb-page-government-apply .sb-content{padding-top:20px}
