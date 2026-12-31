@@ -77,7 +77,7 @@
   const validators={
    company:()=>{
     if(!company||!company.required)return null;
-    const ok=setError('company',containerOf(company),[company],company.value.trim()?'':'상호(법인명)을(를) 입력해 주세요.');
+    const ok=setError('company',containerOf(company),[company],company.value.trim()?'':'상호(법인명)를 입력해 주세요.');
     return ok?null:company;
    },
    note1:()=>{

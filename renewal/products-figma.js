@@ -122,9 +122,9 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(!link)target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img,target);}});
   });
   zoomImages.forEach(img=>{
-   const button=document.createElement('button');button.type='button';button.className='sb-screen-view';button.textContent='화면 크게보기';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-label',(img.alt||'제품 이미지').replace(/\s*화면$/,'')+' 화면 크게보기');
+   const button=document.createElement('button');button.type='button';button.className='sb-screen-view';button.textContent='화면 크게 보기';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-label',(img.alt||'제품 이미지').replace(/\s*화면$/,'')+' 화면 크게 보기');
    const gallery=img.closest('.sb-inline-screen-gallery');
-   if(gallery){button.textContent='전체 화면 크게보기';button.setAttribute('aria-label',gallery.getAttribute('aria-label')+' 전체 화면 크게보기');}
+   if(gallery){button.textContent='전체 화면 크게 보기';button.setAttribute('aria-label',gallery.getAttribute('aria-label')+' 전체 화면 크게 보기');}
    button.addEventListener('click',()=>open(img,button));
    const actions=document.createElement('div');actions.className='sb-screen-actions';
    const pair=img.closest('.sb-native-screen-pair');
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(copy){
      let group=copy.querySelector('.sb-native-pair-actions');
      if(!group){group=document.createElement('div');group.className='sb-screen-actions sb-native-pair-actions';copy.append(group);}
-     button.textContent=(img.closest('a')?.querySelector('.sb-native-screen-label')?.textContent||'')+' 화면 크게보기';
+     button.textContent=(img.closest('a')?.querySelector('.sb-native-screen-label')?.textContent||'')+' 화면 크게 보기';
      group.append(button);return;
     }
    }

@@ -44,7 +44,7 @@ window.SOFTBANK_NEWS = {
         "https://img.youtube.com/vi/9xT5RZjQKhk/0.jpg"
       ],
       [
-        "Amaranth 10] 일월계표 사용 방법",
+        "[Amaranth 10] 일월계표 사용 방법",
         "2024-08-13",
         "subpages/articles/amaranth10__notice__541.html",
         "https://img.youtube.com/vi/F_YGl3K7zRw/0.jpg"
