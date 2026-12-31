@@ -462,5 +462,5 @@
       "knownDifferences": "기존 캘린더 날짜 및 작은 글자의 원본 완전 일치는 인증되지 않음."
     }
   ],
-  "enabled": true
+  "enabled": false
 }
